@@ -43,6 +43,7 @@ public sealed class Activity : ConcurrencyTrackedEntity<Guid>, ITenantEntity
     public string? TechnicalBlocker { get; private set; }
     public string? EvidenceRef { get; private set; }
     public string PlainSummary { get; private set; } = string.Empty;
+    public string? PlainCompletionSummary { get; private set; }
     public string? DecisionNeeded { get; private set; }
 
     public void UpdateTitle(string title)
@@ -84,6 +85,17 @@ public sealed class Activity : ConcurrencyTrackedEntity<Guid>, ITenantEntity
     {
         PlainSummary = RequireText(plainSummary, nameof(plainSummary));
         DecisionNeeded = NormalizeOptionalText(decisionNeeded);
+        Touch();
+    }
+
+    /// <summary>
+    /// Updates the plain-language account of work actually completed.
+    /// This field is optional and does not imply that the Activity is complete or QA-approved.
+    /// </summary>
+    /// <param name="plainCompletionSummary">A concise, non-technical description of completed work, or null to clear it.</param>
+    public void UpdatePlainCompletionSummary(string? plainCompletionSummary)
+    {
+        PlainCompletionSummary = NormalizeOptionalText(plainCompletionSummary);
         Touch();
     }
 

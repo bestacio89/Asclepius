@@ -53,6 +53,7 @@ public sealed class ApplicationDbContext : DbContextBase
             entity.Property(item => item.Title).IsRequired();
             entity.Property(item => item.TechSummary).IsRequired();
             entity.Property(item => item.PlainSummary).IsRequired();
+            entity.Property(item => item.PlainCompletionSummary).IsRequired(false);
             entity.Property(item => item.DateDeleted).HasColumnName("DeletedAt");
             entity.Property(item => item.ConcurrencyVersion).HasColumnName("RowVersion");
             entity.HasIndex(item => new { item.TenantId, item.WorkStreamId });

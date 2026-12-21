@@ -170,6 +170,52 @@ public sealed class CanonicalDomainTests
     }
 
     [Fact]
+    public void Activity_ShouldAllowOptionalPlainCompletionSummaryWithoutChangingState()
+    {
+        var activity = new Activity(
+            Guid.CreateVersion7(),
+            Guid.CreateVersion7(),
+            "Implement backup verification",
+            Guid.CreateVersion7(),
+            0,
+            "Implement restore verification against the configured backup policy.",
+            "Prepare the database backup and recovery check.");
+
+        activity.State.Should().Be(ActivityState.Queued);
+        activity.PlainCompletionSummary.Should().BeNull();
+
+        activity.UpdatePlainCompletionSummary(
+            "Added a check that confirms the latest database backup can be restored.");
+
+        activity.PlainCompletionSummary.Should()
+            .Be("Added a check that confirms the latest database backup can be restored.");
+        activity.State.Should().Be(ActivityState.Queued);
+    }
+
+    [Fact]
+    public void Activity_ShouldNormalizeAndAllowClearingPlainCompletionSummary()
+    {
+        var activity = new Activity(
+            Guid.CreateVersion7(),
+            Guid.CreateVersion7(),
+            "Activity",
+            Guid.CreateVersion7(),
+            0,
+            "Technical summary",
+            "Plain summary");
+
+        activity.UpdatePlainCompletionSummary("  Completed the database recovery check.  ");
+        activity.PlainCompletionSummary.Should().Be("Completed the database recovery check.");
+
+        activity.UpdatePlainCompletionSummary("  ");
+        activity.PlainCompletionSummary.Should().BeNull();
+
+        activity.UpdatePlainCompletionSummary("Completed the check.");
+        activity.UpdatePlainCompletionSummary(null);
+        activity.PlainCompletionSummary.Should().BeNull();
+    }
+
+    [Fact]
     public void Activity_ShouldRejectUndefinedState()
     {
         var activity = new Activity(
