@@ -107,7 +107,7 @@ namespace Asclepius.Testing.ArchitecturalReports.Layers
               // Franz 3.0 emits this composition-only source-generated type
               // into the consuming assembly. It is registration glue, not persistence logic.
               .And()
-              .DoNotHaveNameEndingWith("Franz")
+              .DoNotHaveNameEndingWith("FranzMediatorGeneratedRegistration")
               .Should()
               .OnlyDependOnTypesThat()
               // Franz Core / Business
@@ -151,7 +151,7 @@ namespace Asclepius.Testing.ArchitecturalReports.Layers
               // Keep the exception limited to this generated composition type; all
               // persistence implementation types remain isolated from upper layers.
               .And()
-              .DoNotHaveNameEndingWith("Franz")
+              .DoNotHaveNameEndingWith("FranzMediatorGeneratedRegistration")
               .Should()
               .NotDependOnAnyTypesThat()
               .ResideInNamespaceMatching($"^{prefix}\\.API(\\..*)?$")
