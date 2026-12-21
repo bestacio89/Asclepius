@@ -37,5 +37,5 @@ jobs:
       - name: Build Release
         run: dotnet build Asclepius.slnx --configuration Release --no-restore
 
-      - name: Run tests
-        run: dotnet test Asclepius.slnx --configuration Release --no-build --no-restore --logger "console;verbosity=normal"
+      - name: Run unit tests and consolidated architecture report
+        run: dotnet test Asclepius.slnx --configuration Release --no-build --no-restore --filter "Category!=Architecture" --logger "console;verbosity=normal"
