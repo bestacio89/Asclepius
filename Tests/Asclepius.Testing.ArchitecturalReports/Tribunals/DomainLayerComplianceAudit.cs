@@ -5,8 +5,6 @@ using ArchUnitNET.xUnit;
 using Franz.Common.Business.Domain;
 using Franz.Common.Business.Events;
 using Franz.Common.Mediator;
-using Franz.Common.Mediator.Results;
-using Franz.Common.Mediator.Errors;
 using Xunit;
 using ArchUnitNET.Domain.Extensions;
 
@@ -31,38 +29,33 @@ public sealed class DomainLayerComplianceAudit : ArchitecturalAuditBase
 
             ExecuteRule("Entities", "All domain entities must inherit Entity or Entity<T>.", () =>
             {
-                var domainEntityNames = DomainAssembly.GetTypes()
+                var domainTypes = DomainAssembly.GetTypes()
                     .Where(type =>
                         type.IsClass &&
                         !type.IsAbstract &&
-                        type.Namespace == $"{prefix}.Domain.Entities" &&
-                        IsFranzEntity(type))
-                    .Select(type => type.FullName)
-                    .ToHashSet(StringComparer.Ordinal);
+                        type.Namespace == $"{prefix}.Domain.Entities")
+                    .ToArray();
 
-                var domainEntities = DomainLayer
-                    .GetObjects(BaseArchitecture)
-                    .Where(type => domainEntityNames.Contains(type.FullName))
-                    .ToList();
-
-                if (domainEntities.Count == 0)
+                if (domainTypes.Length == 0)
                 {
-                    sb.AppendLine("🟡 No domain entities found — skipping Entity<> enforcement.");
+                    sb.AppendLine("🟡 No concrete domain entity classes found — skipping Entity<> enforcement.");
                     return;
                 }
 
-                ArchRuleDefinition
-                    .Classes()
-                    .That()
-                    .Are(domainEntities)
-                    .Should()
-                    .BeAssignableTo(typeof(Entity<>))
-                    .OrShould()
-                    .BeAssignableTo(typeof(IEntity))
-                    .Because("All domain entities must inherit Franz Entity or Entity<TId> for consistent identity and lifecycle management.")
-                    .Check(BaseArchitecture);
+                var invalidTypes = domainTypes
+                    .Where(type => !IsFranzEntity(type))
+                    .ToArray();
 
-                sb.AppendLine($"✅ Verified {domainEntities.Count} domain entity type(s) inherit Entity or Entity<TId>.");
+                if (invalidTypes.Length > 0)
+                {
+                    foreach (var type in invalidTypes)
+                        sb.AppendLine($"🚨 [Entities] {type.FullName} does not inherit Franz Entity<TKey>.");
+
+                    markViolation();
+                    return;
+                }
+
+                sb.AppendLine($"✅ Verified {domainTypes.Length} concrete domain entity class(es) inherit Franz Entity<TKey>.");
             }, sb, markViolation);
 
             ExecuteRule("Aggregates", "Event-sourced aggregate roots must follow the Franz aggregate contract when used.", () =>
@@ -113,11 +106,6 @@ public sealed class DomainLayerComplianceAudit : ArchitecturalAuditBase
                     return;
                 }
 
-                var domainEventInterface = BaseArchitecture.Interfaces
-                    .FirstOrDefault(type => type.FullName == typeof(IDomainEvent).FullName);
-                var integrationEventInterface = BaseArchitecture.Interfaces
-                    .FirstOrDefault(type => type.FullName == typeof(IIntegrationEvent).FullName);
-
                 var validEvents = DomainEventTypes
                     .Where(type =>
                         !type.FullName.Contains("Validation", StringComparison.OrdinalIgnoreCase) &&
@@ -127,12 +115,6 @@ public sealed class DomainLayerComplianceAudit : ArchitecturalAuditBase
                 if (validEvents.Count == 0)
                 {
                     sb.AppendLine("🟡 No valid domain events found after filtering internal types.");
-                    return;
-                }
-
-                if (domainEventInterface is null && integrationEventInterface is null)
-                {
-                    sb.AppendLine("🟡 No framework event interfaces found — skipping event governance.");
                     return;
                 }
 
