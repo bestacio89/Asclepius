@@ -17,7 +17,7 @@ public static class BuiltInRoles
     public const string ProjectManagerId = "project-manager";
 
     private static readonly IReadOnlyList<RoleDefinition> Definitions =
-        Array.AsReadOnly(
+        Array.AsReadOnly<RoleDefinition>(
         [
             new(
                 DatabaseAdministratorId,
