@@ -20,7 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\Franz.Testing\Franz.Testing.csproj" />
+    <ProjectReference Include="..\Asclepius.Testing\Asclepius.Testing.csproj" />
   </ItemGroup>
 
   <ItemGroup>
