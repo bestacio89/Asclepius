@@ -6,14 +6,14 @@ using ArchUnitNET.Domain;
 using ArchUnitNET.Domain.Extensions;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz.Business.Domain;
-using Franz.Business.Repositories;
-using Franz.DependencyInjection;
-using Franz.Mediator.Messages;
-using Franz;
+using Franz.Common.Business.Domain;
+using Franz.Common.Business.Repositories;
+using Franz.Common.DependencyInjection;
+using Franz.Common.Mediator.Messages;
+
 using Xunit;
 
-namespace Franz.Testing.ArchitecturalReports.Layers
+namespace Asclepius.Testing.ArchitecturalReports.Layers
 {
   /// <summary>
   /// ⚖️ Franz Tribunal — Contracts Layer Governance

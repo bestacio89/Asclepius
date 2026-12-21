@@ -2,11 +2,11 @@ using System;
 using System.Linq;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz.Mediator.Handlers;
-using Franz;
+using Franz.Common.Mediator.Handlers;
+
 using Xunit;
 
-namespace Franz.Testing.ArchitecturalReports.Layers
+namespace Asclepius.Testing.ArchitecturalReports.Layers
 {
   /// <summary>
   /// ⚖️ Franz Tribunal — Application Layer Compliance Audit

@@ -2,12 +2,12 @@ using System;
 using System.Linq;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz;
+
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
 using ControllerBase = Microsoft.AspNetCore.Mvc.ControllerBase;
 
-namespace Franz.Testing.ArchitecturalReports.Layers
+namespace Asclepius.Testing.ArchitecturalReports.Layers
 {
   /// <summary>
   /// ⚖️ Franz Tribunal — API Layer Compliance Audit

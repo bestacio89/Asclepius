@@ -2,16 +2,16 @@ using System;
 using System.Linq;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz.Business.Domain;
-using Franz.Business.Events;
-using Franz.Mediator;
-using Franz.Mediator.Results;
-using Franz.Mediator.Errors;
-using Franz;
+using Franz.Common.Business.Domain;
+using Franz.Common.Business.Events;
+using Franz.Common.Mediator;
+using Franz.Common.Mediator.Results;
+using Franz.Common.Mediator.Errors;
+
 using Xunit;
 using ArchUnitNET.Domain.Extensions;
 
-namespace Franz.Testing.ArchitecturalReports.Layers
+namespace Asclepius.Testing.ArchitecturalReports.Layers
 {
   /// <summary>
   /// ⚖️ Franz Tribunal — Domain Layer Governance
