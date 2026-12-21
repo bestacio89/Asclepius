@@ -26,47 +26,85 @@ public sealed class ApplicationDbContext : DbContextBase
     {
     }
 
+    public DbSet<WorkStream> WorkStreams => Set<WorkStream>();
+    public DbSet<Activity> Activities => Set<Activity>();
+    public DbSet<Decision> Decisions => Set<Decision>();
+    public DbSet<CheckInDelta> CheckInDeltas => Set<CheckInDelta>();
+
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
         base.OnModelCreating(modelBuilder);
 
-        modelBuilder.Entity<Book>(builder =>
+        modelBuilder.Entity<WorkStream>(entity =>
         {
-            builder.OwnsOne(b => b.Isbn, isbn =>
-            {
-                isbn.Property(p => p.Value).HasColumnName("Isbn").IsRequired();
-            });
-
-            builder.OwnsOne(b => b.Title, title =>
-            {
-                title.Property(p => p.Value).HasColumnName("Title").IsRequired();
-            });
-
-            builder.OwnsOne(b => b.Author, author =>
-            {
-                author.Property(p => p.Value).HasColumnName("Author").IsRequired();
-            });
+            entity.ToTable("WorkStreams");
+            entity.HasAlternateKey(item => new { item.Id, item.TenantId });
+            entity.Property(item => item.Name).IsRequired();
+            entity.Property(item => item.PlainObjective).IsRequired();
+            entity.Property(item => item.DateDeleted).HasColumnName("DeletedAt");
+            entity.Property(item => item.ConcurrencyVersion).HasColumnName("RowVersion");
+            entity.HasIndex(item => new { item.TenantId, item.PriorityRank });
         });
 
-        modelBuilder.Entity<Book>()
-            .HasIndex(book => book.TenantId);
-
-        modelBuilder.Entity<Member>(builder =>
+        modelBuilder.Entity<Activity>(entity =>
         {
-            builder.HasIndex(member => member.TenantId);
+            entity.ToTable("Activities");
+            entity.HasAlternateKey(item => new { item.Id, item.TenantId });
+            entity.Property(item => item.Title).IsRequired();
+            entity.Property(item => item.TechSummary).IsRequired();
+            entity.Property(item => item.PlainSummary).IsRequired();
+            entity.Property(item => item.DateDeleted).HasColumnName("DeletedAt");
+            entity.Property(item => item.ConcurrencyVersion).HasColumnName("RowVersion");
+            entity.HasIndex(item => new { item.TenantId, item.WorkStreamId });
+            entity.HasIndex(item => new { item.TenantId, item.State });
+            entity.HasIndex(item => new { item.TenantId, item.PriorityRank });
 
-            builder.OwnsOne(m => m.Name, name =>
-            {
-                name.Property(p => p.Value).HasColumnName("Name").IsRequired();
-            });
+            entity.HasOne<WorkStream>()
+                .WithMany()
+                .HasPrincipalKey(parent => new { parent.Id, parent.TenantId })
+                .HasForeignKey(item => new { Id = item.WorkStreamId, item.TenantId })
+                .OnDelete(DeleteBehavior.Restrict);
+        });
 
-            builder.OwnsOne(m => m.Email, email =>
-            {
-                email.Property(p => p.Value).HasColumnName("Email").IsRequired();
-            });
+        modelBuilder.Entity<Decision>(entity =>
+        {
+            entity.ToTable("Decisions");
+            entity.HasAlternateKey(item => new { item.Id, item.TenantId });
+            entity.Property(item => item.Title).IsRequired();
+            entity.Property(item => item.Context).IsRequired();
+            entity.Property(item => item.Outcome).IsRequired();
+            entity.Property(item => item.DateDeleted).HasColumnName("DeletedAt");
+            entity.HasIndex(item => new { item.TenantId, item.WorkStreamId });
+            entity.HasIndex(item => new { item.TenantId, item.ActivityId });
+
+            entity.HasOne<WorkStream>()
+                .WithMany()
+                .HasPrincipalKey(parent => new { parent.Id, parent.TenantId })
+                .HasForeignKey(item => new { Id = item.WorkStreamId, item.TenantId })
+                .OnDelete(DeleteBehavior.Restrict);
+
+            entity.HasOne<Activity>()
+                .WithMany()
+                .HasPrincipalKey(nameof(Activity.Id), nameof(Activity.TenantId))
+                .HasForeignKey(nameof(Decision.ActivityId), nameof(Decision.TenantId))
+                .OnDelete(DeleteBehavior.Restrict);
+        });
+
+        modelBuilder.Entity<CheckInDelta>(entity =>
+        {
+            entity.ToTable("CheckInDeltas");
+            entity.HasAlternateKey(item => new { item.Id, item.TenantId });
+            entity.Property(item => item.WhatMoved).IsRequired();
+            entity.Property(item => item.WhatsStuck).IsRequired();
+            entity.Property(item => item.Next24Hours).IsRequired();
+            entity.Property(item => item.DateDeleted).HasColumnName("DeletedAt");
+            entity.HasIndex(item => new { item.TenantId, item.ActivityId, item.CreatedAt });
+
+            entity.HasOne<Activity>()
+                .WithMany()
+                .HasPrincipalKey(parent => new { parent.Id, parent.TenantId })
+                .HasForeignKey(item => new { Id = item.ActivityId, item.TenantId })
+                .OnDelete(DeleteBehavior.Restrict);
         });
     }
-
-    public DbSet<Book> Books { get; set; } = null!;
-    public DbSet<Member> Members { get; set; } = null!;
 }

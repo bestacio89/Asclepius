@@ -3,21 +3,15 @@
   <Import Project="../../../common.targets" />
 
   <ItemGroup>
-    <PackageReference Include="Franz.Common.Business"/>
-    <PackageReference Include="Franz.Common.Hosting"/>
-    <PackageReference Include="Franz.Common.Mapping"/>
-    <PackageReference Include="Franz.Common.Mediator"/>
+    <PackageReference Include="Franz.Common.Business" />
+    <PackageReference Include="Franz.Common.Hosting" />
+    <PackageReference Include="Franz.Common.Mediator" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Asclepius.Contracts\Asclepius.Contracts.csproj" />
     <ProjectReference Include="..\Asclepius.Domain\Asclepius.Domain.csproj" />
     <ProjectReference Include="..\Asclepius.Persistence\Asclepius.Persistence.csproj" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Features\Example\Commands\" />
-    <Folder Include="Features\Example\Queries\" />
   </ItemGroup>
 
 </Project>

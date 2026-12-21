@@ -9,12 +9,14 @@ using Xunit;
 using ControllerBase =  Microsoft.AspNetCore.Mvc.ControllerBase;
 
 namespace Asclepius.Testing.ArchitectureTests;
+[Trait("Category", "Architecture")]
 public class ApiArchitectureTests : BaseArchitectureTest
 {
   [Fact]
   public void Api_Assembly_Should_Exist()
   {
-    Assert.NotNull(ApiLayer); // Leverages the provider from BaseArchitectureTest
+    Assert.NotNull(ApiAssembly);
+    Assert.Equal($"{SolutionPrefix}.API", ApiAssembly!.GetName().Name);
   }
 
   [Fact]

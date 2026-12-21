@@ -1,31 +1,12 @@
-version: '3.4'
-
 services:
-  Asclepius.Api:
+  asclepius-api:
     environment:
-      - ASPNETCORE_ENVIRONMENT=Docker
-      - ASPNETCORE_URLS=https://+:443;http://+:80
-    ports:
-      - "80:80"
-      - "443:443"
-    volumes:
-      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
-      - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
-    networks:
-      - nt_Asclepius
-    container_name: Franz_consumer
-    
-  Asclepius.Consumer:
+      ASPNETCORE_ENVIRONMENT: Development
+      ASPNETCORE_URLS: http://+:8080
+    container_name: asclepius-api
+
+  asclepius-consumer:
     environment:
-      - DOTNET_ENVIRONMENT=Docker
-    restart: always  
-    volumes:
-      - ${APPDATA}/Microsoft/UserSecrets:/root/.microsoft/usersecrets:ro
-      - ${APPDATA}/ASP.NET/Https:/root/.aspnet/https:ro
-    networks:
-      - nt_Asclepius
-    container_name: Franz_consumer
-    
-networks:
-  nt_Asclepius:
-    name: nt_Asclepius
+      DOTNET_ENVIRONMENT: Development
+    restart: unless-stopped
+    container_name: asclepius-consumer

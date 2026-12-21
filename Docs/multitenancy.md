@@ -1,6 +1,6 @@
 # Multi-tenancy integration
 
-This page is retained as a stable entry point. The complete Franz.Common 3.1.0 guidance is now organized by concern:
+This page is the entry point for Asclepius's tenant isolation configuration. The complete guidance is organized by concern:
 
 - [Multi-tenancy overview](multitenancy/README.md)
 - [Fundamentals and trust boundaries](multitenancy/fundamentals.md)
@@ -14,4 +14,4 @@ This page is retained as a stable entry point. The complete Franz.Common 3.1.0 g
 - [Testing strategy](multitenancy/testing.md)
 - [Persistence provider guidance](multitenancy/provider-guidance.md)
 
-The template defaults to tenant-required HTTP and messaging boundaries with `SharedDatabase` relational persistence. Each service must provide its authoritative tenant store and boundary-specific resolution/authorization policies. Do not disable fail-closed settings merely to make startup succeed.
+The API host requires tenant-aware HTTP resolution and authenticated membership authorization. The Consumer requires a validated tenant execution scope for message processing. The current persistence model uses shared relational storage. Tenant registry, identity integration, and boundary-specific authorization remain application-owned responsibilities.

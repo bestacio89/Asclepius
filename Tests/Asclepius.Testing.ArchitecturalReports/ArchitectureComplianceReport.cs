@@ -1,110 +1,130 @@
-using Asclepius.Testing.ArchitecturalReports.Layers;
-using System;
-using System.Collections.Generic;
+using Asclepius.Testing.ArchitectureTests;
 using System.Diagnostics;
-using System.Linq;
-using System.Reflection;
 using System.Text;
 using Xunit;
 
-namespace Asclepius.Testing.ArchitecturalReports
+namespace Asclepius.Testing.ArchitecturalReports;
+
+public sealed class ArchitectureComplianceReport
 {
-  public sealed class ArchitectureComplianceReport
-  {
-    private record ReportEntry(string Tribunal, TimeSpan Duration, bool Passed, string Message);
+    private sealed record AuditResult(
+        string Name,
+        TimeSpan Duration,
+        bool Passed,
+        string? Error);
 
     [Trait("Category", "ArchitecturalReport")]
     [Fact(DisplayName = "Architecture Compliance Report — Unified Compliance Summary")]
     public void Generate_Compliance_Summary()
     {
-      Console.OutputEncoding = Encoding.UTF8;
-      var results = new List<ReportEntry>();
-      var report = new StringBuilder();
+        Console.OutputEncoding = Encoding.UTF8;
 
-      report.AppendLine("===============================================================");
-      report.AppendLine("                Asclepius ARCHITECTURAL SUPREME COURT              ");
-      report.AppendLine("===============================================================");
-      report.AppendLine($"Session Convened: {DateTime.Now:G}");
-      report.AppendLine();
+        var api = new ApiArchitectureTests();
+        var application = new ApplicationArchitectureTests();
+        var contracts = new ContractsArchitectureTests();
+        var domain = new DomainArchitectureTests();
+        var persistence = new PersistenceArchitectureTests();
+        var sourceStructure = new SourceFileStructureTests();
 
-      // Ordered tribunal execution
-      results.Add(RunAudit<DomainLayerComplianceAudit>("Domain Layer"));
-      results.Add(RunAudit<ApplicationLayerComplianceAudit>("Application Layer"));
-      results.Add(RunAudit<PersistenceLayerComplianceAudit>("Persistence Layer"));
-      results.Add(RunAudit<ApiLayerComplianceAudit>("API Layer"));
-      results.Add(RunAudit<ContractsLayerComplianceAudit>("Contracts Layer"));
+        // This is the authoritative CI inventory. Each delegate points to the same
+        // test method that developers can run independently with Category=Architecture.
+        var audits = new (string Name, Action Execute)[]
+        {
+            ("API — assembly existence", api.Api_Assembly_Should_Exist),
+            ("API — controller conventions", api.Controllers_AreLocatedCorrectly),
+            ("API — dependency to contracts", api.DependencyToContractsExists),
 
-      // Summary Section
-      report.AppendLine("---------------------------------------------------------------");
-      report.AppendLine("                        TRIBUNAL LOGS                          ");
-      report.AppendLine("---------------------------------------------------------------");
-      report.AppendLine("Layer                    | Result | Duration | Notes");
-      report.AppendLine("-------------------------|--------|----------|-----------------");
+            ("Application — assembly existence", application.Application_Assembly_Should_Exist),
+            ("Application — command handlers", application.CommandHandlers_Should_Implement_ICommandHandler_And_Follow_Naming),
+            ("Application — query handlers", application.QueryHandlers_Should_Implement_IQueryHandler_And_Follow_Naming),
+            ("Application — notification handlers", application.NotificationHandlers_Should_Implement_INotificationHandler_And_Follow_Naming),
+            ("Application — domain events and handlers", application.EventHandlers_Should_Implement_IEventHandler_And_Match_DomainEvents),
+            ("Application — dependency boundaries", application.ApplicationLayer_Should_Depend_Only_On_Allowed_Namespaces),
 
-      foreach (var r in results)
-      {
-        var result = r.Passed ? "PASS ✅" : "FAIL ❌";
-        report.AppendLine($"{r.Tribunal,-24} | {result,-6} | {r.Duration.TotalSeconds,6:F2}s | {r.Message}");
-      }
+            ("Contracts — assembly existence", contracts.Contracts_Assembly_Should_Exist),
+            ("Contracts — query naming", contracts.QueryNameConventionIsCorrect),
+            ("Contracts — command naming", contracts.CommandNameConventionIsCorrect),
+            ("Contracts — DTO naming", contracts.DtosNameConvetionIsCorrect),
+            ("Contracts — infrastructure interface lifetimes", contracts.Infraestructure_Interfaces_Follow_Rules),
+            ("Contracts — persistence interface rules", contracts.Persistence_Interfaces_Follow_Rules),
+            ("Contracts — custom persistence interface rules", contracts.CustomPersistenceInterfaces_Follow_Rules),
+            ("Contracts — DTO immutability", contracts.Dtos_Must_Be_Immutable_Or_Records),
 
-      // --- THE SASS ENGINE ---
-      int total = results.Count;
-      int failed = results.Count(r => !r.Passed);
-      double failureRate = (double)failed / total;
+            ("Domain — canonical entity inventory", domain.Domain_ShouldExposeExactlyTheFourCanonicalEntities),
+            ("Domain — tenant scoping", domain.AllCanonicalEntities_ShouldBeTenantScoped),
+            ("Domain — optimistic concurrency", domain.OnlyMutableCoordinationRecords_ShouldUseOptimisticConcurrency),
 
-      report.AppendLine("---------------------------------------------------------------");
-      report.AppendLine("                      FINAL JUDGMENT                           ");
-      report.AppendLine("---------------------------------------------------------------");
+            ("Persistence — assembly existence", persistence.PersistenceAssemblyExistence),
+            ("Persistence — assembly dependencies", persistence.PersistenceAssemblyDependencies),
+            ("Persistence — dependency boundaries", persistence.PersistenceLayerDependencies_AreCorrect),
+            ("Persistence — repository implementations", persistence.RepositoryImplementationsExist),
 
-      var (verdict, sass) = GetSassLevel(failureRate);
+            ("Source — one top-level type per file", sourceStructure.SourceFiles_ShouldContainOneTopLevelTypeWithMatchingFilename)
+        };
 
-      report.AppendLine($"STATUS: {verdict}");
-      report.AppendLine($"DECREE: \"{sass}\"");
-      report.AppendLine("===============================================================");
+        const int expectedAuditCount = 25;
+        Assert.Equal(expectedAuditCount, audits.Length);
 
-      Console.WriteLine(report.ToString());
+        // Verify that the report runner treats a thrown architectural failure as a failure.
+        // This probe is deliberately excluded from the displayed audit inventory.
+        var failureProbe = RunAudit(
+            "Failure propagation self-check",
+            static () => throw new InvalidOperationException("Expected report-runner failure probe."));
 
-      Assert.True(failed == 0, $"The Tribunal has found {failed} layer(s) guilty of architectural treason.");
+        Assert.False(
+            AreAllChecksPassing(new[] { failureProbe }),
+            "A failed audit must make the consolidated architecture gate fail.");
+
+        var results = audits.Select(audit => RunAudit(audit.Name, audit.Execute)).ToArray();
+        var failed = results.Count(result => !result.Passed);
+
+        var report = new StringBuilder();
+        report.AppendLine("===============================================================");
+        report.AppendLine("             ASCLEPIUS ARCHITECTURE COMPLIANCE REPORT");
+        report.AppendLine("===============================================================");
+        report.AppendLine($"Session: {DateTimeOffset.UtcNow:O}");
+        report.AppendLine($"Checks executed: {results.Length}");
+        report.AppendLine();
+
+        report.AppendLine("Check                                      | Result | Duration | Details");
+        report.AppendLine("-------------------------------------------|--------|----------|--------");
+
+        foreach (var result in results)
+        {
+            var status = result.Passed ? "PASS" : "FAIL";
+            var details = result.Error is null ? string.Empty : result.Error.ReplaceLineEndings(" ");
+            report.AppendLine(
+                $"{result.Name,-43} | {status,-6} | {result.Duration.TotalMilliseconds,7:F0}ms | {details}");
+        }
+
+        report.AppendLine("-------------------------------------------|--------|----------|--------");
+        report.AppendLine($"RESULT: {results.Length - failed} passed, {failed} failed.");
+
+        Console.WriteLine(report.ToString());
+
+        Assert.True(
+            AreAllChecksPassing(results),
+            $"The consolidated architecture report found {failed} failing check(s): " +
+            string.Join("; ", results.Where(result => !result.Passed).Select(result => result.Name)));
     }
 
-    private static (string Verdict, string Sass) GetSassLevel(double failureRate)
+    private static bool AreAllChecksPassing(IEnumerable<AuditResult> results)
+        => results.All(result => result.Passed);
+
+    private static AuditResult RunAudit(string name, Action execute)
     {
-      return failureRate switch
-      {
-        0.0 => ("COMPLIANT (GOD-TIER)", "Absolute purity. Uncle Bob just shed a single, joyful tear."),
-        <= 0.2 => ("MINOR INFRACTIONS", "Mostly clean, but I found some 'temporary' hacks that look suspiciously permanent."),
-        <= 0.5 => ("NEEDS STEROIDS", "This isn't an architecture, it's a suggestion. Fix the bleeding before the Onion dies."),
-        <= 0.8 => ("ARCHITECTURAL ANARCHY", "Did you even read the README? The layers are so coupled they're basically married."),
-        _ => ("TOTAL DISASTER", "Burn it down. Start over. This code belongs in a museum of 'What Not To Do'.")
-      };
+        var stopwatch = Stopwatch.StartNew();
+
+        try
+        {
+            execute();
+            stopwatch.Stop();
+            return new AuditResult(name, stopwatch.Elapsed, true, null);
+        }
+        catch (Exception exception)
+        {
+            stopwatch.Stop();
+            return new AuditResult(name, stopwatch.Elapsed, false, exception.Message);
+        }
     }
-
-    private static ReportEntry RunAudit<T>(string title)
-    {
-      var stopwatch = Stopwatch.StartNew();
-      try
-      {
-        var instance = Activator.CreateInstance(typeof(T));
-        var method = typeof(T).GetMethods(BindingFlags.Public | BindingFlags.Instance)
-            .FirstOrDefault(m =>
-                m.Name.Contains("Governance", StringComparison.OrdinalIgnoreCase) ||
-                m.Name.Contains("Audit", StringComparison.OrdinalIgnoreCase) ||
-                m.Name.Contains("Tribunal", StringComparison.OrdinalIgnoreCase));
-
-        if (method == null)
-          return new ReportEntry(title, stopwatch.Elapsed, true, "No audit found.");
-
-        method.Invoke(instance, null);
-        stopwatch.Stop();
-        return new ReportEntry(title, stopwatch.Elapsed, true, "Compliant");
-      }
-      catch (Exception ex)
-      {
-        stopwatch.Stop();
-        // Extract the real error from the reflection wrapper
-        var realError = ex.InnerException?.Message ?? ex.Message;
-        return new ReportEntry(title, stopwatch.Elapsed, false, realError);
-      }
-    }
-  }
 }

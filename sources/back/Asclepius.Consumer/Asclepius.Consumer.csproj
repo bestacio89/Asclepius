@@ -18,6 +18,7 @@
     <PackageReference Include="Franz.Common.Messaging.Hosting.Kafka" />
     <PackageReference Include="Franz.Common.Messaging.Kafka" />
     <PackageReference Include="Franz.Common.Messaging.MultiTenancy" />
+    <PackageReference Include="Microsoft.Extensions.Configuration.Binder" />
     <PackageReference Include="Microsoft.Extensions.Hosting" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
   </ItemGroup>

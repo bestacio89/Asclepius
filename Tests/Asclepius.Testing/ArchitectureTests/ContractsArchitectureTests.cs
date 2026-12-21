@@ -15,13 +15,15 @@ using Xunit;
 
 namespace Asclepius.Testing.ArchitectureTests
 {
+  [Trait("Category", "Architecture")]
   public class ContractsArchitectureTests : BaseArchitectureTest
   {
 
     [Fact]
-    public void Contracts_Assembly_Should_Exist()
+      public void Contracts_Assembly_Should_Exist()
     {
-      Assert.NotNull(ContractsLayer); // Leverages the provider from BaseArchitectureTest
+      Assert.NotNull(ContractsAssembly);
+      Assert.Equal($"{SolutionPrefix}.Contracts", ContractsAssembly!.GetName().Name);
     }
 
    

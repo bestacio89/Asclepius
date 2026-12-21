@@ -2,12 +2,11 @@
 <Project ToolsVersion="15.0" Sdk="Microsoft.Docker.Sdk">
   <PropertyGroup Label="Globals">
     <ProjectVersion>2.1</ProjectVersion>
-    <DockerTargetOS>Windows</DockerTargetOS>
+    <DockerTargetOS>Linux</DockerTargetOS>
     <ProjectGuid>d346481a-4b21-486b-a9e3-5feb11047273</ProjectGuid>
     <DockerLaunchAction>LaunchBrowser</DockerLaunchAction>
-    <DockerServiceUrl>{Scheme}://localhost:{ServicePort}/swagger</DockerServiceUrl>
-    <DockerServiceName>Minerva.Api</DockerServiceName>
-    <!--<DockerServiceName>Minerva.Consumer</DockerServiceName>-->
+    <DockerServiceUrl>http://localhost:8080/swagger</DockerServiceUrl>
+    <DockerServiceName>asclepius-api</DockerServiceName>
   </PropertyGroup>
   <ItemGroup>
     <None Include="docker-compose.override.yml">
@@ -16,7 +15,4 @@
     <None Include="docker-compose.yml" />
     <None Include=".dockerignore" />
   </ItemGroup>
-  <PropertyGroup Label="Globals">
-    <ProjectGuid>d346481a-4b21-486b-a9e3-5feb11047273</ProjectGuid>
-  </PropertyGroup>
 </Project>
