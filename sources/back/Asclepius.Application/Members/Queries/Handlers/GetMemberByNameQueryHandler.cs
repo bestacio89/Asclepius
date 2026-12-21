@@ -1,9 +1,9 @@
 using Asclepius.Application.Members.Queries;
 using Asclepius.Domain.Entities;
 
-using IFranzMapper.Mapping.Abstractions;
-using IFranzMapper.Mediator.Handlers;
-using IFranzMapper.Mediator.Results;
+using Franz.Common.Mapping.Abstractions;
+using Franz.Common.Mediator.Handlers;
+using Franz.Common.Mediator.Results;
 
 using Asclepius.Contracts.DTOs;
 using Asclepius.Contracts.Persistence;
@@ -26,7 +26,7 @@ namespace Asclepius.Application.Queries.Members.Handlers
         {
             var member = await _memberRepository.GetByPredicateAsync(m=> m.Name.ToString().Contains(request.FullName) ,  cancellationToken);
 
-            if (member is null)
+            if (member is null || member.Count == 0)
                 return "Member not found".ToFailure<MemberDto>();
 
             return _mapper.Map<Member,MemberDto>(member.First()).ToResult();

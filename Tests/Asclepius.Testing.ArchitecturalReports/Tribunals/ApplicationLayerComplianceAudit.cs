@@ -2,11 +2,11 @@ using System;
 using System.Linq;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz.Mediator.Handlers;
-using Franz;
+using Franz.Common.Mediator.Handlers;
+
 using Xunit;
 
-namespace Franz.Testing.ArchitecturalReports.Layers
+namespace Asclepius.Testing.ArchitecturalReports.Layers
 {
   /// <summary>
   /// ⚖️ Franz Tribunal — Application Layer Compliance Audit
@@ -67,7 +67,7 @@ namespace Franz.Testing.ArchitecturalReports.Layers
             .And().DoNotHaveNameMatching(".*<.*>.*")
             .Should().OnlyDependOnTypesThat()
             // 🏛️ Internal Allowed
-            .ResideInNamespaceMatching($"^{prefix}\\.Common(\\..*)?$")
+            .ResideInNamespaceMatching($"^Franz\\.Common(\\..*)?$")
             .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Contracts(\\..*)?$")
             .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Domain(\\..*)?$")
             .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Application(\\..*)?$") // Can depend on its own types!

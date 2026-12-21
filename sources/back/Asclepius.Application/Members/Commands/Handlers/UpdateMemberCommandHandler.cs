@@ -1,12 +1,11 @@
 // Application/Members/Commands/UpdateMemberCommandHandler.cs
-using Franz.Common.EntityFramework.Repositories;
+using Franz.Common.Business.Repositories;
 using Franz.Common.Mediator.Errors;
 using Franz.Common.Mediator.Handlers;
 using Franz.Common.Mediator.Results;
 using Asclepius.Contracts.Commands.Members;
 using Asclepius.Domain.Entities;
 using Asclepius.Domain.ValueObjects;
-using Asclepius.Persistence;
 
 
 namespace Asclepius.Application.Members.Commands.Handlers;
@@ -14,9 +13,9 @@ namespace Asclepius.Application.Members.Commands.Handlers;
 public sealed class UpdateMemberCommandHandler
     : ICommandHandler<UpdateMemberCommand, Result>
 {
-    private readonly EntityRepository<ApplicationDbContext, Member, int> _memberRepository;
+    private readonly IEntityRepository<Member, int> _memberRepository;
 
-    public UpdateMemberCommandHandler(EntityRepository<ApplicationDbContext, Member, int> memberRepository)
+    public UpdateMemberCommandHandler(IEntityRepository<Member, int> memberRepository)
     {
         _memberRepository = memberRepository;
     }

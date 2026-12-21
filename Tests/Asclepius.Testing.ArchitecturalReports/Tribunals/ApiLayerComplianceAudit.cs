@@ -2,12 +2,12 @@ using System;
 using System.Linq;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz;
+
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
 using ControllerBase = Microsoft.AspNetCore.Mvc.ControllerBase;
 
-namespace Franz.Testing.ArchitecturalReports.Layers
+namespace Asclepius.Testing.ArchitecturalReports.Layers
 {
   /// <summary>
   /// ⚖️ Franz Tribunal — API Layer Compliance Audit
@@ -47,7 +47,7 @@ namespace Franz.Testing.ArchitecturalReports.Layers
             .That().HaveNameEndingWith("Controller")
             .Should().OnlyDependOnTypesThat()
             .ResideInNamespaceMatching($"^{prefix}\\.Contracts(\\..*)?$")
-            .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common(\\..*)?$")
+            .OrShould().ResideInNamespaceMatching($"^Franz\\.Common(\\..*)?$")
             .OrShould().ResideInNamespaceMatching(@"^System(\..*)?$")
             .OrShould().ResideInNamespaceMatching(@"^Microsoft(\..*)?$")
             .OrShould().ResideInNamespaceMatching($"^{prefix}\\.API(\\..*)?$")

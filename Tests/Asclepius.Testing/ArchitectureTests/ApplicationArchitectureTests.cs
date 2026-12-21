@@ -1,14 +1,14 @@
 using ArchUnitNET.Domain;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz.Business.Domain;
-using Franz.Mediator.Handlers;
-using Franz.Mediator.Messages;
+using Franz.Common.Business.Domain;
+using Franz.Common.Mediator.Handlers;
+using Franz.Common.Mediator.Messages;
 using System;
 using System.Linq;
 using Xunit;
 
-namespace Franz.Testing.ArchitectureTests
+namespace Asclepius.Testing.ArchitectureTests
 {
   /// <summary>
   /// 🧩 Franz Architecture Governance — Application Layer
@@ -136,9 +136,9 @@ namespace Franz.Testing.ArchitectureTests
             .Classes()
             .That().Are(pureDomainEvents)
             .Should()
-            .ImplementAnyInterfacesThat().HaveFullName("Franz.Business.Events.IDomainEvent")
+            .ImplementAnyInterfacesThat().HaveFullName("Franz.Common.Business.Events.IDomainEvent")
             .OrShould()
-            .ImplementAnyInterfacesThat().HaveFullName("Franz.Business.Events.IEvent")
+            .ImplementAnyInterfacesThat().HaveFullName("Franz.Common.Business.Events.IEvent")
             .AndShould()
             .HaveNameEndingWith("Event")
             .Because("All domain events must implement IDomainEvent or IEvent.")
@@ -154,9 +154,9 @@ namespace Franz.Testing.ArchitectureTests
             .Classes()
             .That().Are(ApplicationEventHandlerTypes)
             .Should()
-            .ImplementAnyInterfacesThat().HaveFullName("Franz.Mediator.Handlers.IEventHandler`1")
+            .ImplementAnyInterfacesThat().HaveFullName("Franz.Common.Mediator.Handlers.IEventHandler`1")
             .OrShould()
-            .ImplementAnyInterfacesThat().HaveFullName("Franz.Mediator.Handlers.INotificationHandler`1")
+            .ImplementAnyInterfacesThat().HaveFullName("Franz.Common.Mediator.Handlers.INotificationHandler`1")
             .AndShould()
             .HaveNameEndingWith("Handler")
             .Because("All event handlers must implement IEventHandler<T> or INotificationHandler<T>.")
@@ -188,23 +188,23 @@ namespace Franz.Testing.ArchitectureTests
           .That()
           .Are(ApplicationLayer)
           .Should()
-          .DependOnAnyTypesThat().ResideInNamespace("Franz.Business.Domain")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Business.Entities")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Business.Events")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Core")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Handlers")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Pipelines")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Pipelines.Core")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Pipelines.Logging")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Pipelines.Validation")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Pipelines.Transaction")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Validation")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mediator.Extensions")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mapping")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mapping.Abstractions")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Mapping.Core")
-          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Logging")
+          .DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Business.Domain")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Business.Entities")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Business.Events")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Core")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Handlers")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Pipelines")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Pipelines.Core")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Pipelines.Logging")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Pipelines.Validation")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Pipelines.Transaction")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Validation")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mediator.Extensions")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mapping")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mapping.Abstractions")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Mapping.Core")
+          .OrShould().DependOnAnyTypesThat().ResideInNamespace("Franz.Common.Logging")
           .OrShould().DependOnAnyTypesThat().ResideInNamespace("System")
           .OrShould().DependOnAnyTypesThat().ResideInNamespace("System.Threading")
           .OrShould().DependOnAnyTypesThat().ResideInNamespace("System.Threading.Tasks")

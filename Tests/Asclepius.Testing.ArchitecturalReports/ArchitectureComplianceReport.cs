@@ -1,4 +1,4 @@
-using Franz.Testing.ArchitecturalReports.Layers;
+using Asclepius.Testing.ArchitecturalReports.Layers;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics;
@@ -7,7 +7,7 @@ using System.Reflection;
 using System.Text;
 using Xunit;
 
-namespace Franz.Testing.ArchitecturalReports
+namespace Asclepius.Testing.ArchitecturalReports
 {
   public sealed class ArchitectureComplianceReport
   {

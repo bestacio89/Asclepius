@@ -1,5 +1,5 @@
-using FranzMapProfile.Mapping;
-using FranzMapProfile.Mapping.Profiles;
+using Franz.Common.Mapping.Profiles;
+
 using Asclepius.Contracts.DTOs;
 using Asclepius.Domain.Entities;
 using Asclepius.Domain.ValueObjects;

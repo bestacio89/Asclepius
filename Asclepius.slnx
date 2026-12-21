@@ -5,7 +5,7 @@
     <Project Path="sources/back/Asclepius.Domain/Asclepius.Domain.csproj" />
   </Folder>
   <Folder Name="/2-Infrastructure/">
-    <Project Path="sources/back/Franz.ClientHttp/Franz.ClientHttp.csproj" />
+    <Project Path="sources/back/Asclepius.ClientHttp/Asclepius.ClientHttp.csproj" />
     <Project Path="sources/back/Asclepius.Consumer/Asclepius.Consumer.csproj" />
     <Project Path="sources/back/Asclepius.Persistence/Asclepius.Persistence.csproj" />
   </Folder>
@@ -13,8 +13,8 @@
     <Project Path="sources/back/Asclepius.API/Asclepius.API.csproj" />
   </Folder>
   <Folder Name="/4- Tests/">
-    <Project Path="tests/Franz.Testing/Franz.Testing.csproj" />
-    <Project Path="tests/Franz.Testing.ArchitecturalReports/Franz.Testing.ArchitecturalReports.csproj" />
+    <Project Path="Tests/Asclepius.Testing/Asclepius.Testing.csproj" />
+    <Project Path="Tests/Asclepius.Testing.ArchitecturalReports/Asclepius.Testing.ArchitecturalReports.csproj" />
   </Folder>
   <Folder Name="/Infrastructure/">
     <File Path="main.bicep" />

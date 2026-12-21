@@ -15,13 +15,13 @@ public static class PersistenceServiceRegistration
         this IServiceCollection services,
         IConfiguration configuration)
     {
-        services.AddAsclepiusRedisCaching(options =>
+        services.AddFranzRedisCaching(options =>
         {
             options.ConnectionString = configuration.GetConnectionString("Redis");
         });
 
         services.AddTenantScopedCacheKeys();
-        services.AddAsclepiusMediatorCaching(configuration);
+        services.AddFranzMediatorCaching(configuration);
 
         // Explicit registrations are deterministic and Native AOT-friendly.
         services.AddScoped<IBookRepository, BookRepository>();

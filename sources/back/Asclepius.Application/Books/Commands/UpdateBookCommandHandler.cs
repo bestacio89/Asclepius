@@ -1,20 +1,19 @@
 // Commands/Books/Handlers/UpdateBookCommandHandler.cs
-using Franz.Common.EntityFramework.Repositories;
+using Franz.Common.Business.Repositories;
 using Franz.Common.Mediator.Errors;
 using Franz.Common.Mediator.Handlers;
 using Franz.Common.Mediator.Results;
 using Asclepius.Contracts.Commands.Books;
 using Asclepius.Domain.Entities;
 using Asclepius.Domain.ValueObjects;
-using Asclepius.Persistence;
 
 namespace Asclepius.Application.Books.Commands
 {
     public sealed class UpdateBookCommandHandler : ICommandHandler<UpdateBookCommand, Result>
     {
-        private readonly EntityRepository<ApplicationDbContext, Book, int> _bookRepository;
+        private readonly IEntityRepository<Book, int> _bookRepository;
 
-        public UpdateBookCommandHandler(EntityRepository<ApplicationDbContext, Book, int> bookRepository)
+        public UpdateBookCommandHandler(IEntityRepository<Book, int> bookRepository)
         {
             _bookRepository = bookRepository;
         }

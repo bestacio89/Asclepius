@@ -3,9 +3,9 @@
 
 using Asclepius.Domain.Entities;
 
-using IFranzMapper.Mapping.Abstractions;
-using IFranzMapper.Mediator.Handlers;
-using IFranzMapper.Mediator.Results;
+using Franz.Common.Mapping.Abstractions;
+using Franz.Common.Mediator.Handlers;
+using Franz.Common.Mediator.Results;
 using Asclepius.Contracts.DTOs;
 using Asclepius.Contracts.Persistence;
 using Asclepius.Contracts.Queries.Books;
@@ -27,7 +27,7 @@ public sealed class GetBookByTitleQueryHandler
         GetBookByTitleQuery request,
         CancellationToken cancellationToken)
     {
-        var books = await _bookRepository.GetBooksByAuthorAsync(request.Title, cancellationToken);
+        var books = await _bookRepository.GetBooksByTitleAsync(request.Title, cancellationToken);
 
         if (books is null || !books.Any())
             return "No books found with the given title".ToFailure<IEnumerable<BookDto>>();

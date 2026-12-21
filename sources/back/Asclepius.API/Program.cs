@@ -1,16 +1,14 @@
-using Asclepius.API.Extensions;
 using Asclepius.Application;
-using Franz.Business.Extensions;
-using Franz.EntityFramework.Auditing;
-using Franz.Http.Bootstrap.Extensions;
-using Franz.Http.EntityFramework.Extensions;
-using Franz.Http.MultiTenancy.Extensions;
-using Franz.Logging.Extensions;
-using Franz.Mediator.Extensions;
-using Franz.Mediator.Polly;
+using Franz.Common.Business.Extensions;
+using Franz.Common.EntityFramework.Auditing;
+using Franz.Common.Http.Bootstrap.Extensions;
+using Franz.Common.Http.EntityFramework.Extensions;
+using Franz.Common.Http.MultiTenancy.Extensions;
+using Franz.Common.Logging.Extensions;
+using Franz.Common.Mediator.Extensions;
+using Franz.Common.Mediator.Polly;
 using Asclepius.Domain.Entities;
 using Asclepius.Persistence;
-using Microsoft.Extensions.Configuration;
 using Serilog;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -20,7 +18,7 @@ var configuration = builder.Configuration;
 
 // Logging and telemetry are configured once at the host boundary.
 builder.Host.UseLog();
-builder.Services.AddAsclepiusTelemetry(environment, configuration);
+builder.Services.AddFranzTelemetry(environment, configuration);
 
 // Register application services and domain-level Franz business capabilities.
 builder.Services.RegisterApplicationServices();
@@ -28,7 +26,7 @@ builder.Services.AddBusiness(typeof(Book).Assembly);
 
 // Database provider selection and isolation remain configuration-driven.
 builder.Services.AddRelationalDatabase<ApplicationDbContext>(environment, configuration);
-builder.Services.AddAsclepiusAuditing();
+builder.Services.AddFranzAuditing();
 
 // Register persistence concerns: repositories, cache integration, and persistence services.
 builder.Services.RegisterPersistenceServices(configuration);
@@ -38,17 +36,17 @@ builder.Services.AddHttpArchitecture(environment, configuration);
 
 // The template is tenant-first. Tenant resolution and authenticated membership are fail-closed;
 // each consuming service must supply its tenant store and resolver.
-builder.Services.AddAsclepiusMultiTenancy(options =>
+builder.Services.AddFranzMultiTenancy(options =>
     configuration.GetSection("MultiTenancy:Http").Bind(options));
 builder.Services.AddTenantClaimsAuthorizer(options =>
     configuration.GetSection("MultiTenancy:Claims").Bind(options));
 
 // Cross-cutting mediator behavior is explicit and composable.
 builder.Services
-    .AddAsclepiusSerilogAuditPipeline()
-    .AddAsclepiusSerilogLoggingPipeline();
+    .AddFranzSerilogAuditPipelineV2()
+    .AddFranzSerilogLoggingPipelineV2();
 
-builder.Services.AddAsclepiusResilience(configuration);
+builder.Services.AddFranzResilience(configuration);
 
 var app = builder.Build();
 

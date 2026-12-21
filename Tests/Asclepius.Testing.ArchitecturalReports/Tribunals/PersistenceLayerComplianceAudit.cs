@@ -4,10 +4,10 @@ using System.Reflection;
 using System.Text.RegularExpressions;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz;
+
 using Xunit;
 
-namespace Franz.Testing.ArchitecturalReports.Layers
+namespace Asclepius.Testing.ArchitecturalReports.Layers
 {
   /// <summary>
   /// ⚖️ Franz Tribunal — Persistence Layer Compliance Audit
@@ -42,7 +42,7 @@ namespace Franz.Testing.ArchitecturalReports.Layers
         // RULE 2 — Repository interface enforcement
         ExecuteRule("Repositories", "All repository classes must implement corresponding interfaces.", () =>
         {
-          var persistenceAssemblies = LoadAssembliesWithPattern(@".*\.Persistence(\.|$)");
+          var persistenceAssemblies = LoadAssembliesWithPattern(@".*\.Persistence(?:,|$)");
           var repositoryTypes = persistenceAssemblies
               .SelectMany(a => a.GetTypes())
               .Where(t => t.IsClass && t.Name.EndsWith("Repository", StringComparison.OrdinalIgnoreCase))
@@ -70,7 +70,7 @@ namespace Franz.Testing.ArchitecturalReports.Layers
         // RULE 3 — Dependencies to Domain/Contracts
         ExecuteRule("Assembly Dependencies", "Persistence must depend on Domain or Contracts abstractions.", () =>
         {
-          var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence(\.|$)")
+          var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence(?:,|$)")
               .SelectMany(a => a.GetTypes())
               .ToList();
 
@@ -107,20 +107,20 @@ namespace Franz.Testing.ArchitecturalReports.Layers
               // Franz 3.0 emits this composition-only source-generated type
               // into the consuming assembly. It is registration glue, not persistence logic.
               .And()
-              .DoNotHaveNameEndingWith("Franz")
+              .DoNotHaveNameEndingWith("FranzMediatorGeneratedRegistration")
               .Should()
               .OnlyDependOnTypesThat()
               // Franz Core / Business
-              .ResideInNamespaceMatching($"^{prefix}\\.Common\\.Business\\.Domain(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.Business\\.Events(\\..*)?$")
+              .ResideInNamespaceMatching($"^Franz\\.Common\\.Business\\.Domain(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.Business\\.Events(\\..*)?$")
               // Franz Persistence
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.EntityFramework(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.MongoDB(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.Caching(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.EntityFramework(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.MongoDB(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.Caching(\\..*)?$")
               // Franz Mediator & Helpers
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.Mediator(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.Errors(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.Mediator(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.Errors(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common(\\..*)?$")
               // Domain & Contracts
               .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Domain(\\..*)?$")
               .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Contracts(\\..*)?$")
@@ -151,7 +151,7 @@ namespace Franz.Testing.ArchitecturalReports.Layers
               // Keep the exception limited to this generated composition type; all
               // persistence implementation types remain isolated from upper layers.
               .And()
-              .DoNotHaveNameEndingWith("Franz")
+              .DoNotHaveNameEndingWith("FranzMediatorGeneratedRegistration")
               .Should()
               .NotDependOnAnyTypesThat()
               .ResideInNamespaceMatching($"^{prefix}\\.API(\\..*)?$")

@@ -2,7 +2,7 @@ using Microsoft.CodeAnalysis;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
 
-namespace Franz.Testing.ArchitectureTests;
+namespace Asclepius.Testing.ArchitectureTests;
 
 public sealed class SourceFileStructureTests
 {
@@ -13,7 +13,7 @@ public sealed class SourceFileStructureTests
         var sourceRoots = new[]
         {
             Path.Combine(repositoryRoot, "sources", "back"),
-            Path.Combine(repositoryRoot, "tests")
+            Path.Combine(repositoryRoot, "Tests")
         };
 
         var violations = sourceRoots
@@ -107,12 +107,12 @@ public sealed class SourceFileStructureTests
         {
             for (var directory = start; directory is not null; directory = directory.Parent)
             {
-                if (File.Exists(Path.Combine(directory.FullName, "Franz.slnx")))
+                if (File.Exists(Path.Combine(directory.FullName, "Asclepius.slnx")))
                     return directory.FullName;
             }
         }
 
         throw new DirectoryNotFoundException(
-            "Could not locate the Franz repository root (Franz.slnx). Run the architecture tests from a repository checkout.");
+            "Could not locate the Asclepius repository root (Asclepius.slnx). Run the architecture tests from a repository checkout.");
     }
 }

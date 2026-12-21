@@ -1,7 +1,6 @@
-using IFranzMapper.Errors;
-using IFranzMapper.Mapping.Abstractions;
-using IFranzMapper.Mediator.Handlers;
-using IFranzMapper.Mediator.Results;
+using Franz.Common.Mapping.Abstractions;
+using Franz.Common.Mediator.Handlers;
+using Franz.Common.Mediator.Results;
 using Asclepius.Contracts.DTOs;
 using Asclepius.Contracts.Persistence;
 using Asclepius.Contracts.Queries.Books;
@@ -24,22 +23,6 @@ namespace Asclepius.Application.Books.Queries
         public async Task<Result<IEnumerable<BookDto>>> Handle(GetBooksByAuthorQuery request, CancellationToken cancellationToken)
         {
           var books = await _bookRepository.GetBooksByAuthorAsync(request.Author, cancellationToken);
-          switch (request.Author)
-          {
-              case "Monster":
-              throw TestExceptions.Monster();
-
-              case "Banana":
-              throw TestExceptions.BananaRepublic();
-
-              case "Friendly":
-              await Task.Delay(TimeSpan.FromSeconds(5), cancellationToken);
-              throw new TimeoutException("💌 Friendly Reminder: simulated timeout.");
-
-              default:
-              break;
-          }
-
           if (!books.Any())
                 return "No books found for this author".ToFailure<IEnumerable<BookDto>>();
 

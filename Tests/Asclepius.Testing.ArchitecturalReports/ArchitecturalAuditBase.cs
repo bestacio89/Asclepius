@@ -1,4 +1,5 @@
-﻿using ArchUnitNET.Fluent;
+﻿using Asclepius.Testing;
+using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
 using System;
 using System.Collections.Generic;
@@ -7,7 +8,7 @@ using System.Text;
 using Xunit;
 using Xunit.Sdk;
 
-namespace Franz.Testing.ArchitecturalReports
+namespace Asclepius.Testing.ArchitecturalReports
 {
   /// <summary>
   /// Franz Architectural Compliance Engine (Base)

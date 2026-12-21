@@ -3,7 +3,7 @@ using ArchUnitNET.xUnit;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace Franz.Testing.ArchitectureTests;
+namespace Asclepius.Testing.ArchitectureTests;
 
 public sealed class PersistenceArchitectureTests : BaseArchitectureTest
 {
@@ -20,16 +20,16 @@ public sealed class PersistenceArchitectureTests : BaseArchitectureTest
     [Fact]
     public void PersistenceAssemblyDependencies()
     {
-        var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence\..*")
-            .SelectMany(assembly => assembly.GetTypes());
+        var persistenceAssembly = PersistenceAssembly
+            ?? throw new InvalidOperationException("Persistence assembly was not loaded.");
 
-        foreach (var type in persistenceTypes)
-        {
-            var dependencies = type.GetTypeInfo().ImplementedInterfaces;
-            Assert.True(dependencies.Any(dependency =>
-                dependency.FullName?.EndsWith("Domain.dll", StringComparison.Ordinal) == true ||
-                dependency.FullName?.EndsWith("Contracts.dll", StringComparison.Ordinal) == true));
-        }
+        var referencedAssemblies = persistenceAssembly
+            .GetReferencedAssemblies()
+            .Select(assembly => assembly.Name)
+            .ToHashSet(StringComparer.OrdinalIgnoreCase);
+
+        Assert.Contains("Asclepius.Domain", referencedAssemblies);
+        Assert.Contains("Asclepius.Contracts", referencedAssemblies);
     }
 
     [Fact]
@@ -44,14 +44,14 @@ public sealed class PersistenceArchitectureTests : BaseArchitectureTest
             // Franz 3.0 emits this composition-only source-generated type
             // into the consuming assembly. It is registration glue, not persistence logic.
             .And()
-            .DoNotHaveNameEndingWith("Franz")
+            .DoNotHaveNameEndingWith("FranzMediatorGeneratedRegistration")
             .Should()
             .OnlyDependOnTypesThat()
             .ResideInNamespaceMatching("Franz\\.Common\\..*")
             .OrShould().ResideInNamespaceMatching("Microsoft\\..*")
-            .OrShould().ResideInNamespaceMatching("Franz\\.Contracts\\..*")
-            .OrShould().ResideInNamespaceMatching("Franz\\.Domain\\..*")
-            .OrShould().ResideInNamespaceMatching("Franz\\.Persistence(\\..*)?")
+            .OrShould().ResideInNamespaceMatching("Asclepius\\.Contracts(\\..*)?")
+            .OrShould().ResideInNamespaceMatching("Asclepius\\.Domain(\\..*)?")
+            .OrShould().ResideInNamespaceMatching("Asclepius\\.Persistence(\\..*)?")
             .OrShould().ResideInNamespaceMatching("System(\\..*)?")
             .Because("Persistence must depend only on Franz framework abstractions, domain/contracts, its own implementation, and platform libraries.")
             .WithoutRequiringPositiveResults()
@@ -61,7 +61,7 @@ public sealed class PersistenceArchitectureTests : BaseArchitectureTest
     [Fact]
     public void RepositoryImplementationsExist()
     {
-        var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence\..*")
+        var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence(?:,|$)")
             .SelectMany(assembly => assembly.GetTypes());
 
         foreach (var type in persistenceTypes.Where(type =>

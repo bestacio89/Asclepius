@@ -12,17 +12,17 @@
 
   <ItemGroup>
     <PackageReference Include="AspNetCoreRateLimit" />
-    <PackageReference Include="Franz.Business" />
-    <PackageReference Include="Franz.Hosting" />
-    <PackageReference Include="Franz.Http" />
-    <PackageReference Include="Franz.Http.Bootstrap" />
-    <PackageReference Include="Franz.Http.Client" />
-    <PackageReference Include="Franz.Http.EntityFramework" />
-    <PackageReference Include="Franz.Http.MultiTenancy" />
-    <PackageReference Include="Franz.Logging" />
-    <PackageReference Include="Franz.Mediator" />
-    <PackageReference Include="Franz.Mediator.Polly" />
-    <PackageReference Include="Franz.Mediator.OpenTelemetry" />
+    <PackageReference Include="Franz.Common.Business" />
+    <PackageReference Include="Franz.Common.Hosting" />
+    <PackageReference Include="Franz.Common.Http" />
+    <PackageReference Include="Franz.Common.Http.Bootstrap" />
+    <PackageReference Include="Franz.Common.Http.Client" />
+    <PackageReference Include="Franz.Common.Http.EntityFramework" />
+    <PackageReference Include="Franz.Common.Http.MultiTenancy" />
+    <PackageReference Include="Franz.Common.Logging" />
+    <PackageReference Include="Franz.Common.Mediator" />
+    <PackageReference Include="Franz.Common.Mediator.Polly" />
+    <PackageReference Include="Franz.Common.Mediator.OpenTelemetry" />
     <PackageReference Include="Microsoft.VisualStudio.Azure.Containers.Tools.Targets" />
     <PackageReference Include="Swashbuckle.AspNetCore" />
   </ItemGroup>
