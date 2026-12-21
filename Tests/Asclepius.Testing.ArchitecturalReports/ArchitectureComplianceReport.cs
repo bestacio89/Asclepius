@@ -72,8 +72,8 @@ public sealed class ArchitectureComplianceReport
             static () => throw new InvalidOperationException("Expected report-runner failure probe."));
 
         Assert.False(
-            failureProbe.Passed,
-            "The consolidated report runner must classify an exception as a failed audit.");
+            AreAllChecksPassing(new[] { failureProbe }),
+            "A failed audit must make the consolidated architecture gate fail.");
 
         var results = audits.Select(audit => RunAudit(audit.Name, audit.Execute)).ToArray();
         var failed = results.Count(result => !result.Passed);
@@ -103,10 +103,13 @@ public sealed class ArchitectureComplianceReport
         Console.WriteLine(report.ToString());
 
         Assert.True(
-            failed == 0,
+            AreAllChecksPassing(results),
             $"The consolidated architecture report found {failed} failing check(s): " +
             string.Join("; ", results.Where(result => !result.Passed).Select(result => result.Name)));
     }
+
+    private static bool AreAllChecksPassing(IEnumerable<AuditResult> results)
+        => results.All(result => result.Passed);
 
     private static AuditResult RunAudit(string name, Action execute)
     {
