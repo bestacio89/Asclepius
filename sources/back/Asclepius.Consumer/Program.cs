@@ -7,6 +7,7 @@ using Franz.Common.Messaging.Kafka.Extensions;
 using Franz.Common.Messaging.MultiTenancy.Extensions;
 using Asclepius.Domain.Entities;
 using Asclepius.Persistence;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 
 namespace Asclepius.Consumer;
