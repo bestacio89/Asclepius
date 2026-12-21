@@ -1,0 +1,34 @@
+<Solution>
+  <Folder Name="/1- Core/">
+    <Project Path="sources/back/Asclepius.Application/Asclepius.Application.csproj" />
+    <Project Path="sources/back/Asclepius.Contracts/Asclepius.Contracts.csproj" />
+    <Project Path="sources/back/Asclepius.Domain/Asclepius.Domain.csproj" />
+  </Folder>
+  <Folder Name="/2-Infrastructure/">
+    <Project Path="sources/back/Franz.ClientHttp/Franz.ClientHttp.csproj" />
+    <Project Path="sources/back/Asclepius.Consumer/Asclepius.Consumer.csproj" />
+    <Project Path="sources/back/Asclepius.Persistence/Asclepius.Persistence.csproj" />
+  </Folder>
+  <Folder Name="/3- Adapters/">
+    <Project Path="sources/back/Asclepius.API/Asclepius.API.csproj" />
+  </Folder>
+  <Folder Name="/4- Tests/">
+    <Project Path="tests/Franz.Testing/Franz.Testing.csproj" />
+    <Project Path="tests/Franz.Testing.ArchitecturalReports/Franz.Testing.ArchitecturalReports.csproj" />
+  </Folder>
+  <Folder Name="/Infrastructure/">
+    <File Path="main.bicep" />
+  </Folder>
+  <Folder Name="/Infrastructure/Modules/" />
+  <Folder Name="/Infrastructure/Modules/MongoDB/" />
+  <Folder Name="/Infrastructure/Modules/Multidatabase/" />
+  <Folder Name="/Infrastructure/Modules/PosgrsSql/" />
+  <Folder Name="/Infrastructure/Modules/SingleDatabase/" />
+  <Folder Name="/Solution Elements/">
+    <File Path=".editorconfig" />
+    <File Path=".gitignore" />
+    <File Path="common.targets" />
+    <File Path="Directory.Packages.props" />
+    <File Path="README.md" />
+  </Folder>
+</Solution>
