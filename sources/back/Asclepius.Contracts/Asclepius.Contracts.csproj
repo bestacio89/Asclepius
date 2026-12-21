@@ -8,8 +8,4 @@
     <PackageReference Include="Franz.Common.Mediator" />
   </ItemGroup>
 
-  <ItemGroup>
-    <ProjectReference Include="..\Asclepius.Domain\Asclepius.Domain.csproj" />
-  </ItemGroup>
-
 </Project>
