@@ -8,11 +8,12 @@ namespace Asclepius.Testing.ArchitectureTests;
 public sealed class PersistenceArchitectureTests : BaseArchitectureTest
 {
     private static Assembly[] LoadAssembliesWithPattern(string assemblyPattern)
-    {
-        return AppDomain.CurrentDomain.GetAssemblies()
-            .Where(assembly => Regex.IsMatch(assembly.FullName ?? string.Empty, assemblyPattern))
+        => AppDomain.CurrentDomain.GetAssemblies()
+            .Where(assembly => Regex.IsMatch(
+                assembly.FullName ?? string.Empty,
+                assemblyPattern,
+                RegexOptions.IgnoreCase))
             .ToArray();
-    }
 
     [Fact]
     public void PersistenceAssemblyExistence() => Assert.NotNull(PersistenceAssembly);
@@ -29,7 +30,9 @@ public sealed class PersistenceArchitectureTests : BaseArchitectureTest
             .ToHashSet(StringComparer.OrdinalIgnoreCase);
 
         Assert.Contains("Asclepius.Domain", referencedAssemblies);
-        Assert.Contains("Asclepius.Contracts", referencedAssemblies);
+        Assert.DoesNotContain("Asclepius.Contracts", referencedAssemblies);
+        Assert.DoesNotContain("Asclepius.Application", referencedAssemblies);
+        Assert.DoesNotContain("Asclepius.API", referencedAssemblies);
     }
 
     [Fact]
@@ -41,19 +44,16 @@ public sealed class PersistenceArchitectureTests : BaseArchitectureTest
             .Classes()
             .That()
             .ResideInAssembly(PersistenceAssembly)
-            // Franz 3.0 emits this composition-only source-generated type
-            // into the consuming assembly. It is registration glue, not persistence logic.
             .And()
             .DoNotHaveNameEndingWith("FranzMediatorGeneratedRegistration")
             .Should()
             .OnlyDependOnTypesThat()
-            .ResideInNamespaceMatching("Franz\\.Common\\..*")
-            .OrShould().ResideInNamespaceMatching("Microsoft\\..*")
-            .OrShould().ResideInNamespaceMatching("Asclepius\\.Contracts(\\..*)?")
-            .OrShould().ResideInNamespaceMatching("Asclepius\\.Domain(\\..*)?")
-            .OrShould().ResideInNamespaceMatching("Asclepius\\.Persistence(\\..*)?")
-            .OrShould().ResideInNamespaceMatching("System(\\..*)?")
-            .Because("Persistence must depend only on Franz framework abstractions, domain/contracts, its own implementation, and platform libraries.")
+            .ResideInNamespaceMatching(@"Franz\.Common\..*")
+            .OrShould().ResideInNamespaceMatching(@"Microsoft\..*")
+            .OrShould().ResideInNamespaceMatching(@"Asclepius\.Domain(\..*)?")
+            .OrShould().ResideInNamespaceMatching(@"Asclepius\.Persistence(\..*)?")
+            .OrShould().ResideInNamespaceMatching(@"System(\..*)?")
+            .Because("Persistence depends on Franz.Common, canonical Domain entities, and platform libraries only.")
             .WithoutRequiringPositiveResults()
             .Check(BaseArchitecture);
     }

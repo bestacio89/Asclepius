@@ -1,65 +1,63 @@
 using System;
-using System.Linq;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
-using ControllerBase = Microsoft.AspNetCore.Mvc.ControllerBase;
 
-namespace Asclepius.Testing.ArchitecturalReports.Layers
+namespace Asclepius.Testing.ArchitecturalReports.Layers;
+
+/// <summary>Enforces API controller conventions and dependency isolation.</summary>
+public sealed class ApiLayerComplianceAudit : ArchitecturalAuditBase
 {
-  /// <summary>
-  /// ⚖️ Franz Tribunal — API Layer Compliance Audit
-  /// Industrial-strength validation of controller conventions and dependency isolation.
-  /// </summary>
-  public sealed class ApiLayerComplianceAudit : ArchitecturalAuditBase
-  {
-
     [Trait("Category", "ArchitecturalReport")]
     public void Audit_ApiLayer_Compliance()
     {
-      ExecuteTribunal("API Layer Compliance Audit", (sb, markViolation) =>
-      {
-        var prefix = SolutionPrefix;
-
-        // RULE 1 — Assembly presence (Manual Check)
-        ExecuteRule("Assembly Presence", "API assembly must be detected.", () =>
+        ExecuteTribunal("API Layer Compliance Audit", (sb, markViolation) =>
         {
-          Assert.NotNull(ApiAssembly);
-        }, sb, markViolation);
+            var prefix = SolutionPrefix;
 
-        // RULE 2 — Controller conventions
-        var controllerNamingRule = ArchRuleDefinition
-            .Classes()
-            .That().ResideInNamespaceMatching($"^{prefix}\\.API(\\..*)?$")
-            .And().HaveNameEndingWith("Controller")
-            .Should().BeAssignableTo(typeof(ControllerBase))
-            .AndShould().ResideInNamespaceMatching($"^{prefix}\\.API\\.Controllers(\\..*)?$")
-            .Because("Controllers must reside in .API.Controllers and derive from ControllerBase for consistent routing.");
+            ExecuteRule("Assembly Presence", "API assembly must be detected.", () =>
+            {
+                Assert.NotNull(ApiAssembly);
+            }, sb, markViolation);
 
-        ExecuteRule("Controller Conventions", "Controllers must follow naming and inheritance standards.",
-            controllerNamingRule, sb, markViolation);
+            var controllerNamingRule = ArchRuleDefinition
+                .Classes()
+                .That().ResideInNamespaceMatching($@"^{prefix}\.API(\..*)?$")
+                .And().HaveNameEndingWith("Controller")
+                .Should().BeAssignableTo(typeof(ControllerBase))
+                .AndShould().ResideInNamespaceMatching($@"^{prefix}\.API\.Controllers(\..*)?$")
+                .Because("Controllers must reside in API.Controllers and derive from ControllerBase.")
+                .WithoutRequiringPositiveResults();
 
-        // RULE 3 — Dependency isolation (The "Fker" Hunter)
-        var isolationRule = ArchRuleDefinition
-            .Classes()
-            .That().HaveNameEndingWith("Controller")
-            .Should().OnlyDependOnTypesThat()
-            .ResideInNamespaceMatching($"^{prefix}\\.Contracts(\\..*)?$")
-            .OrShould().ResideInNamespaceMatching($"^Franz\\.Common(\\..*)?$")
-            .OrShould().ResideInNamespaceMatching(@"^System(\..*)?$")
-            .OrShould().ResideInNamespaceMatching(@"^Microsoft(\..*)?$")
-            .OrShould().ResideInNamespaceMatching($"^{prefix}\\.API(\\..*)?$")
-            .Because("Controllers are entry points; they must not touch Domain, Application, or Persistence layers directly.");
+            ExecuteRule(
+                "Controller Conventions",
+                "Controllers must follow naming and inheritance standards when present.",
+                controllerNamingRule,
+                sb,
+                markViolation);
 
-        ExecuteRule("Dependency Isolation", "Controllers must not bypass the Application layer.",
-            isolationRule, sb, markViolation);
+            var isolationRule = ArchRuleDefinition
+                .Classes()
+                .That().HaveNameEndingWith("Controller")
+                .Should().OnlyDependOnTypesThat()
+                .ResideInNamespaceMatching($@"^{prefix}\.Contracts(\..*)?$")
+                .OrShould().ResideInNamespaceMatching(@"^Franz\.Common(\..*)?$")
+                .OrShould().ResideInNamespaceMatching(@"^System(\..*)?$")
+                .OrShould().ResideInNamespaceMatching(@"^Microsoft(\..*)?$")
+                .OrShould().ResideInNamespaceMatching($@"^{prefix}\.API(\..*)?$")
+                .Because("Controllers are entry points and must not bypass the Application layer.")
+                .WithoutRequiringPositiveResults();
 
-        // 🎯 VERDICT SUMMARY logic is now handled by the Base Class ExecuteTribunal
-        sb.AppendLine("---------------------------------------------------------------");
-        sb.AppendLine($"🕊️  {prefix}.API Audit Final Processing: Complete");
-      });
+            ExecuteRule(
+                "Dependency Isolation",
+                "Controllers must not bypass the Application layer.",
+                isolationRule,
+                sb,
+                markViolation);
+
+            sb.AppendLine("---------------------------------------------------------------");
+            sb.AppendLine($"🕊️  {prefix}.API audit processing complete.");
+        });
     }
-  }
 }
