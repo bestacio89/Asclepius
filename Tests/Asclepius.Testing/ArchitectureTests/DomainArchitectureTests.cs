@@ -6,7 +6,7 @@ using Franz.Common.Business.Events;
 using Franz.Common.Mediator;
 using Franz.Common.Mediator.Results;
 using Franz.Common.Mediator.Errors;
-using Franz.MultiTenancy;
+using Franz.Common.MultiTenancy;
 namespace Asclepius.Testing.ArchitectureTests;
 
 /// <summary>
