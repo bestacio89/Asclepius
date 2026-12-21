@@ -61,7 +61,7 @@ public sealed class PersistenceArchitectureTests : BaseArchitectureTest
     [Fact]
     public void RepositoryImplementationsExist()
     {
-        var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence\..*")
+        var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence(?:,|$)")
             .SelectMany(assembly => assembly.GetTypes());
 
         foreach (var type in persistenceTypes.Where(type =>

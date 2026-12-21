@@ -42,7 +42,7 @@ namespace Asclepius.Testing.ArchitecturalReports.Layers
         // RULE 2 — Repository interface enforcement
         ExecuteRule("Repositories", "All repository classes must implement corresponding interfaces.", () =>
         {
-          var persistenceAssemblies = LoadAssembliesWithPattern(@".*\.Persistence(\.|$)");
+          var persistenceAssemblies = LoadAssembliesWithPattern(@".*\.Persistence(?:,|$)");
           var repositoryTypes = persistenceAssemblies
               .SelectMany(a => a.GetTypes())
               .Where(t => t.IsClass && t.Name.EndsWith("Repository", StringComparison.OrdinalIgnoreCase))
@@ -70,7 +70,7 @@ namespace Asclepius.Testing.ArchitecturalReports.Layers
         // RULE 3 — Dependencies to Domain/Contracts
         ExecuteRule("Assembly Dependencies", "Persistence must depend on Domain or Contracts abstractions.", () =>
         {
-          var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence(\.|$)")
+          var persistenceTypes = LoadAssembliesWithPattern(@".*\.Persistence(?:,|$)")
               .SelectMany(a => a.GetTypes())
               .ToList();
 
