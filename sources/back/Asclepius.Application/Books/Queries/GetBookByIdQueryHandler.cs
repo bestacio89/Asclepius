@@ -1,16 +1,14 @@
 
 
 // Queries/Books/Handlers/GetBookByIdQueryHandler.cs
-using IFranzMapper.Mediator;
-using IFranzMapper.Errors;
-using IFranzMapper.Mediator.Handlers;
-using IFranzMapper.Mediator.Results;
-using IFranzMapper.Mapping.Abstractions;
+using Franz.Common.Mediator.Errors;
+using Franz.Common.Mediator.Handlers;
+using Franz.Common.Mediator.Results;
+using Franz.Common.Mapping.Abstractions;
 using Asclepius.Domain.Entities;
-using IFranzMapper.Business.Domain;
 using Asclepius.Contracts.DTOs;
 using Asclepius.Contracts.Queries.Books;
-using IFranzMapper.Business.Repositories;
+using Franz.Common.Business.Repositories;
 
 namespace Asclepius.Application.Books.Queries
 {

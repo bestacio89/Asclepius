@@ -1,20 +1,19 @@
 // Application/Members/Commands/DeleteMemberCommandHandler.cs
-using Franz.Common.EntityFramework.Repositories;
+using Franz.Common.Business.Repositories;
 using Franz.Common.Mediator.Errors;
 using Franz.Common.Mediator.Handlers;
 using Franz.Common.Mediator.Results;
 using Asclepius.Contracts.Commands.Members;
 using Asclepius.Domain.Entities;
-using Asclepius.Persistence;
 
 namespace Asclepius.Application.Members.Commands;
 
 public sealed class DeleteMemberCommandHandler
     : ICommandHandler<DeleteMemberCommand, Result>
 {
-    private readonly EntityRepository<ApplicationDbContext, Member, int> _memberRepository;
+    private readonly IEntityRepository<Member, int> _memberRepository;
 
-    public DeleteMemberCommandHandler(EntityRepository<ApplicationDbContext, Member, int> memberRepository)
+    public DeleteMemberCommandHandler(IEntityRepository<Member, int> memberRepository)
     {
         _memberRepository = memberRepository;
     }

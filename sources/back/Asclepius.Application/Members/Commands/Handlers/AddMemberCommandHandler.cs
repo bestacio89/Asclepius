@@ -3,11 +3,10 @@
 using Asclepius.Domain.Entities;
 using Asclepius.Domain.ValueObjects;
 
-using IFranzMapper.Mapping.Abstractions;
-using IFranzMapper.Mediator.Handlers;
-using IFranzMapper.Mediator.Results;
-using IFranzMapper.EntityFramework.Repositories;
-using Asclepius.Persistence;
+using Franz.Common.Mapping.Abstractions;
+using Franz.Common.Mediator.Handlers;
+using Franz.Common.Mediator.Results;
+using Franz.Common.Business.Repositories;
 using Asclepius.Contracts.Commands.Members;
 
 namespace Asclepius.Application.Members.Commands.Handlers;
@@ -15,10 +14,10 @@ namespace Asclepius.Application.Members.Commands.Handlers;
 public sealed class AddMemberCommandHandler
     : ICommandHandler<AddMemberCommand, Result<int>>
 {
-    private readonly EntityRepository<ApplicationDbContext,Member, int> _memberRepository;
+    private readonly IEntityRepository<Member, int> _memberRepository;
     private readonly IFranzMapper _mapper;
 
-    public AddMemberCommandHandler(EntityRepository<ApplicationDbContext, Member, int> memberRepository, IFranzMapper mapper)
+    public AddMemberCommandHandler(IEntityRepository<Member, int> memberRepository, IFranzMapper mapper)
     {
         _memberRepository = memberRepository;
         _mapper = mapper;

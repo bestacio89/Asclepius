@@ -1,7 +1,7 @@
-using IFranzMapper.Errors;
-using IFranzMapper.Mapping.Abstractions;
-using IFranzMapper.Mediator.Handlers;
-using IFranzMapper.Mediator.Results;
+using Franz.Common.Mediator.Errors;
+using Franz.Common.Mapping.Abstractions;
+using Franz.Common.Mediator.Handlers;
+using Franz.Common.Mediator.Results;
 using Asclepius.Contracts.DTOs;
 using Asclepius.Contracts.Persistence;
 using Asclepius.Contracts.Queries.Books;

@@ -11,8 +11,8 @@ public static class ApplicationServiceCollectionExtensions
   {
 
 
-   collection.AddAsclepiusMapping(Assembly.GetExecutingAssembly());
-   collection.AddAsclepiusMediatorV2Default(null, Assembly.GetExecutingAssembly());
+   collection.AddFranzMapping(Assembly.GetExecutingAssembly());
+   collection.AddFranzMediatorV2Default(null, Assembly.GetExecutingAssembly());
 
     return collection;
   }

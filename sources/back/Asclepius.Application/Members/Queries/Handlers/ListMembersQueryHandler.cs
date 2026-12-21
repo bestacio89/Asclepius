@@ -1,25 +1,23 @@
 
 
-using IFranzMapper.Business.Domain;
-using IFranzMapper.Mapping.Abstractions;
-using IFranzMapper.Mediator.Handlers;
-using IFranzMapper.Mediator.Results;
+using Franz.Common.Mapping.Abstractions;
+using Franz.Common.Mediator.Handlers;
+using Franz.Common.Mediator.Results;
 using Asclepius.Contracts.DTOs;
 using Asclepius.Domain.Entities;
 
 using Asclepius.Contracts.Queries.Members;
-using Asclepius.Persistence;
-using IFranzMapper.EntityFramework.Repositories;
+using Franz.Common.Business.Repositories;
 
 namespace Asclepius.Application.Members.Queries;
 
 public sealed class ListMembersQueryHandler
     : IQueryHandler<ListMembersQuery, Result<IReadOnlyCollection<MemberDto>>>
 {
-    private readonly EntityRepository<ApplicationDbContext, Member, int> _memberRepository;
+    private readonly IEntityRepository<Member, int> _memberRepository;
     private readonly IFranzMapper _mapper;
 
-    public ListMembersQueryHandler(EntityRepository<ApplicationDbContext, Member, int> memberRepository, IFranzMapper mapper)
+    public ListMembersQueryHandler(IEntityRepository<Member, int> memberRepository, IFranzMapper mapper)
     {
         _memberRepository = memberRepository;
         _mapper = mapper;

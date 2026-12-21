@@ -1,17 +1,16 @@
 using Asclepius.Domain.Entities;
 using Asclepius.Domain.ValueObjects;
 using Franz.Common.Mediator.Handlers;
-using Franz.Common.EntityFramework.Repositories;
-using Asclepius.Persistence;
+using Franz.Common.Business.Repositories;
 using Asclepius.Contracts.Commands.Books;
 
 namespace Asclepius.Application.Books.Commands;
 
 public sealed class AddBookCommandHandler : ICommandHandler<AddBookCommand, int>
 {
-    private readonly EntityRepository<ApplicationDbContext, Book, int> _bookRepository;
+    private readonly IEntityRepository<Book, int> _bookRepository;
 
-    public AddBookCommandHandler(EntityRepository<ApplicationDbContext, Book, int> bookRepository)
+    public AddBookCommandHandler(IEntityRepository<Book, int> bookRepository)
     {
         _bookRepository = bookRepository;
     }
