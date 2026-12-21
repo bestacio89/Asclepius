@@ -54,7 +54,7 @@ public static class BuiltInRoles
             new(
                 ProjectManagerId,
                 "Project Manager",
-                "Owns integrated project and technical-project management, including delivery planning, coordination, dependencies, risks, scope, reporting, and release readiness.")
+                "Owns integrated project and technical-project management, including delivery planning, technical dependencies, delivery and technical risks, scope coordination, progress reporting, decision requests, stakeholder alignment, impediment resolution, and release readiness.")
         ]);
 
     /// <summary>
