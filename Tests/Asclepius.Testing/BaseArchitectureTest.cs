@@ -63,11 +63,11 @@ namespace Asclepius.Testing
       Console.WriteLine("✅ Architecture graph built successfully.\n");
 
       // Late-binding by suffix (fallback)
-      DomainAssembly = TryResolveAssembly(".Domain") ?? assembliesToLoad.FirstOrDefault(a => a.GetName().Name.EndsWith(".Domain", StringComparison.OrdinalIgnoreCase));
-      ApplicationAssembly = TryResolveAssembly(".Application") ?? assembliesToLoad.FirstOrDefault(a => a.GetName().Name.EndsWith(".Application", StringComparison.OrdinalIgnoreCase));
-      PersistenceAssembly = TryResolveAssembly(".Persistence") ?? assembliesToLoad.FirstOrDefault(a => a.GetName().Name.EndsWith(".Persistence", StringComparison.OrdinalIgnoreCase));
-      ApiAssembly = TryResolveAssembly(".API") ?? assembliesToLoad.FirstOrDefault(a => a.GetName().Name.EndsWith(".API", StringComparison.OrdinalIgnoreCase));
-      ContractsAssembly = TryResolveAssembly(".Contracts") ?? assembliesToLoad.FirstOrDefault(a => a.GetName().Name.EndsWith(".Contracts", StringComparison.OrdinalIgnoreCase));
+      DomainAssembly = TryResolveAssembly($"{solutionPrefix}.Domain", assembliesToLoad);
+      ApplicationAssembly = TryResolveAssembly($"{solutionPrefix}.Application", assembliesToLoad);
+      PersistenceAssembly = TryResolveAssembly($"{solutionPrefix}.Persistence", assembliesToLoad);
+      ApiAssembly = TryResolveAssembly($"{solutionPrefix}.API", assembliesToLoad);
+      ContractsAssembly = TryResolveAssembly($"{solutionPrefix}.Contracts", assembliesToLoad);
       // (Common assemblies are not strictly needed as fields, we just need them loaded into BaseArchitecture)
 
       // 🔎 Diagnostics — verify key interfaces are visible to the model
@@ -206,33 +206,49 @@ namespace Asclepius.Testing
     // ─────────────────────────────────────────────
     // Private helpers
     // ─────────────────────────────────────────────
-    private static Assembly? TryResolveAssembly(string suffix)
+    private static Assembly? TryResolveAssembly(
+        string assemblyName,
+        IEnumerable<Assembly> loadedAssemblies)
     {
-      // Try to find an already loaded assembly by suffix
-      var asm = AppDomain.CurrentDomain
-        .GetAssemblies()
-        .FirstOrDefault(a => a.GetName().Name.EndsWith(suffix, StringComparison.OrdinalIgnoreCase));
+      var assembly = loadedAssemblies.FirstOrDefault(candidate =>
+          string.Equals(
+              candidate.GetName().Name,
+              assemblyName,
+              StringComparison.OrdinalIgnoreCase))
+          ?? AppDomain.CurrentDomain.GetAssemblies().FirstOrDefault(candidate =>
+              string.Equals(
+                  candidate.GetName().Name,
+                  assemblyName,
+                  StringComparison.OrdinalIgnoreCase));
 
-      if (asm != null) return asm;
+      if (assembly is not null)
+        return assembly;
 
-      // Try to load from disk: *{suffix}.dll
-      var file = Directory
-        .GetFiles(AppDomain.CurrentDomain.BaseDirectory, $"*{suffix}.dll", SearchOption.AllDirectories)
-        .FirstOrDefault();
+      var assemblyFile = Directory
+          .GetFiles(
+              AppDomain.CurrentDomain.BaseDirectory,
+              $"{assemblyName}.dll",
+              SearchOption.AllDirectories)
+          .FirstOrDefault(path =>
+              string.Equals(
+                  Path.GetFileNameWithoutExtension(path),
+                  assemblyName,
+                  StringComparison.OrdinalIgnoreCase));
 
-      if (file != null)
+      if (assemblyFile is null)
+        return null;
+
+      try
       {
-        try
-        {
-          asm = Assembly.LoadFrom(file);
-          Console.WriteLine($"📦 Late-loaded assembly: {asm.GetName().Name}");
-        }
-        catch (Exception ex)
-        {
-          Console.WriteLine($"⚠️ Could not load {suffix}.dll — {ex.Message}");
-        }
+        assembly = Assembly.LoadFrom(assemblyFile);
+        Console.WriteLine($"📦 Late-loaded assembly: {assembly.GetName().Name}");
+        return assembly;
       }
-      return asm;
+      catch (Exception exception)
+      {
+        Console.WriteLine($"⚠️ Could not load {assemblyName}.dll — {exception.Message}");
+        return null;
+      }
     }
 
     private static void EnsureAssembliesLoaded(string filePattern)

@@ -20,9 +20,10 @@ namespace Asclepius.Testing.ArchitectureTests
   {
 
     [Fact]
-    public void Contracts_Assembly_Should_Exist()
+      public void Contracts_Assembly_Should_Exist()
     {
-      Assert.NotNull(ContractsLayer); // Leverages the provider from BaseArchitectureTest
+      Assert.NotNull(ContractsAssembly);
+      Assert.Equal($"{SolutionPrefix}.Contracts", ContractsAssembly!.GetName().Name);
     }
 
    

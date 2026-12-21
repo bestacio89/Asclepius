@@ -18,9 +18,10 @@ namespace Asclepius.Testing.ArchitectureTests
   public class ApplicationArchitectureTests : BaseArchitectureTest
   {
     [Fact]
-    public void Application_Assembly_Should_Exist()
+      public void Application_Assembly_Should_Exist()
     {
-      Assert.NotNull(ApplicationLayer);
+      Assert.NotNull(ApplicationAssembly);
+      Assert.Equal($"{SolutionPrefix}.Application", ApplicationAssembly!.GetName().Name);
     }
 
     // ───────────────────────────────────────────────
