@@ -1,3 +1,5 @@
+#nullable enable
+
 namespace Asclepius.Application.Roles;
 
 /// <summary>

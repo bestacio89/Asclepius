@@ -98,7 +98,8 @@ public sealed class ActivityCatalogueResponseFactoryTests
         var response = ActivityCatalogueResponseFactory.Create(Guid.CreateVersion7());
 
         response.Roles.Should().NotBeAssignableTo<List<RoleCatalogueEntryResponse>>();
-        response.Roles.Should().OnlyContain(role =>
-            role.Templates is not List<ActivityTemplateResponse>);
+
+        foreach (var role in response.Roles)
+            role.Templates.Should().NotBeOfType<List<ActivityTemplateResponse>>();
     }
 }

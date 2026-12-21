@@ -1,3 +1,5 @@
+#nullable enable
+
 using Asclepius.Contracts.Catalogues;
 
 namespace Asclepius.Application.Roles;
