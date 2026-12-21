@@ -13,10 +13,8 @@ public sealed class CanonicalDomainTests
     {
         var entityTypes = typeof(WorkStream).Assembly.GetTypes()
             .Where(type => type is { IsClass: true, IsAbstract: false } &&
-                           type.Namespace == typeof(WorkStream).Namespace &&
-                           type != typeof(WorkStream).Assembly.GetType("System.Object"))
-            .Where(type => type.BaseType is not null &&
-                           IsFranzEntity(type))
+                           type.Namespace == typeof(WorkStream).Namespace)
+            .Where(IsFranzEntity)
             .Select(type => type.Name)
             .Order()
             .ToArray();
@@ -168,7 +166,7 @@ public sealed class CanonicalDomainTests
         decision.Title.Should().Be("Adopt validated transport");
         decision.DecidedAt.Should().Be(decidedAt);
         typeof(Decision).GetProperty(nameof(Decision.Outcome))!
-            .SetMethod!.IsPublic.Should().BeFalse();
+            .GetSetMethod(nonPublic: true)!.IsPublic.Should().BeFalse();
     }
 
     [Fact]
@@ -189,7 +187,7 @@ public sealed class CanonicalDomainTests
         delta.Next24Hours.Should().Be("Run the validation suite.");
         delta.CreatedAt.Should().Be(createdAt);
         typeof(CheckInDelta).GetProperty(nameof(CheckInDelta.WhatMoved))!
-            .SetMethod!.IsPublic.Should().BeFalse();
+            .GetSetMethod(nonPublic: true)!.IsPublic.Should().BeFalse();
     }
 
     private static bool IsFranzEntity(Type type)
