@@ -111,16 +111,16 @@ namespace Asclepius.Testing.ArchitecturalReports.Layers
               .Should()
               .OnlyDependOnTypesThat()
               // Franz Core / Business
-              .ResideInNamespaceMatching($"^{prefix}\\.Common\\.Business\\.Domain(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.Business\\.Events(\\..*)?$")
+              .ResideInNamespaceMatching($"^Franz\\.Common\\.Business\\.Domain(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.Business\\.Events(\\..*)?$")
               // Franz Persistence
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.EntityFramework(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.MongoDB(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.Caching(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.EntityFramework(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.MongoDB(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.Caching(\\..*)?$")
               // Franz Mediator & Helpers
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.Mediator(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common\\.Errors(\\..*)?$")
-              .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.Mediator(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common\\.Errors(\\..*)?$")
+              .OrShould().ResideInNamespaceMatching($"^Franz\\.Common(\\..*)?$")
               // Domain & Contracts
               .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Domain(\\..*)?$")
               .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Contracts(\\..*)?$")

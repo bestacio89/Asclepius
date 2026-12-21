@@ -67,7 +67,7 @@ namespace Asclepius.Testing.ArchitecturalReports.Layers
             .And().DoNotHaveNameMatching(".*<.*>.*")
             .Should().OnlyDependOnTypesThat()
             // 🏛️ Internal Allowed
-            .ResideInNamespaceMatching($"^{prefix}\\.Common(\\..*)?$")
+            .ResideInNamespaceMatching($"^Franz\\.Common(\\..*)?$")
             .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Contracts(\\..*)?$")
             .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Domain(\\..*)?$")
             .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Application(\\..*)?$") // Can depend on its own types!

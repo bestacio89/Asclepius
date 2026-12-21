@@ -47,7 +47,7 @@ namespace Asclepius.Testing.ArchitecturalReports.Layers
             .That().HaveNameEndingWith("Controller")
             .Should().OnlyDependOnTypesThat()
             .ResideInNamespaceMatching($"^{prefix}\\.Contracts(\\..*)?$")
-            .OrShould().ResideInNamespaceMatching($"^{prefix}\\.Common(\\..*)?$")
+            .OrShould().ResideInNamespaceMatching($"^Franz\\.Common(\\..*)?$")
             .OrShould().ResideInNamespaceMatching(@"^System(\..*)?$")
             .OrShould().ResideInNamespaceMatching(@"^Microsoft(\..*)?$")
             .OrShould().ResideInNamespaceMatching($"^{prefix}\\.API(\\..*)?$")
