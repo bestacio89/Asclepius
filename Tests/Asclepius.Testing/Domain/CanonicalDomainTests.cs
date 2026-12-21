@@ -85,6 +85,37 @@ public sealed class CanonicalDomainTests
     }
 
     [Fact]
+    public void Activity_ShouldRequireBothLensSummariesAtCreation()
+    {
+        var tenantId = Guid.CreateVersion7();
+        var workStreamId = Guid.CreateVersion7();
+        var ownerId = Guid.CreateVersion7();
+
+        var missingTechnicalSummary = () => new Activity(
+            tenantId,
+            workStreamId,
+            "Activity",
+            ownerId,
+            0,
+            " ",
+            "Plain summary");
+
+        var missingPlainSummary = () => new Activity(
+            tenantId,
+            workStreamId,
+            "Activity",
+            ownerId,
+            0,
+            "Technical summary",
+            " ");
+
+        missingTechnicalSummary.Should().Throw<ArgumentException>()
+            .WithParameterName("techSummary");
+        missingPlainSummary.Should().Throw<ArgumentException>()
+            .WithParameterName("plainSummary");
+    }
+
+    [Fact]
     public void Activity_ShouldKeepTechnicalAndPlainLanguageLensesOnOneRecord()
     {
         var activity = new Activity(
@@ -92,7 +123,9 @@ public sealed class CanonicalDomainTests
             Guid.CreateVersion7(),
             "Validate device integration",
             Guid.CreateVersion7(),
-            2);
+            2,
+            "Protocol adapter implementation is underway.",
+            "The device integration is being prepared for validation.");
 
         var initialUpdatedAt = activity.UpdatedAt;
 
@@ -124,7 +157,9 @@ public sealed class CanonicalDomainTests
             Guid.CreateVersion7(),
             "Activity",
             Guid.CreateVersion7(),
-            0);
+            0,
+            "Initial technical summary",
+            "Initial plain summary");
 
         activity.UpdateTechnicalLens("Summary", "  ", null);
         activity.UpdatePlainLanguageLens("Plain summary", " ");
@@ -142,7 +177,9 @@ public sealed class CanonicalDomainTests
             Guid.CreateVersion7(),
             "Activity",
             Guid.CreateVersion7(),
-            0);
+            0,
+            "Technical summary",
+            "Plain summary");
 
         var action = () => activity.ChangeState((ActivityState)999);
 

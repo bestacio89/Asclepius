@@ -16,7 +16,9 @@ public sealed class Activity : ConcurrencyTrackedEntity<Guid>, ITenantEntity
         Guid workStreamId,
         string title,
         Guid ownerId,
-        int priorityRank)
+        int priorityRank,
+        string techSummary,
+        string plainSummary)
         : base(Guid.CreateVersion7())
     {
         TenantId = RequireIdentifier(tenantId, nameof(tenantId));
@@ -24,6 +26,8 @@ public sealed class Activity : ConcurrencyTrackedEntity<Guid>, ITenantEntity
         Title = RequireText(title, nameof(title));
         OwnerId = RequireIdentifier(ownerId, nameof(ownerId));
         PriorityRank = RequirePriority(priorityRank);
+        TechSummary = RequireText(techSummary, nameof(techSummary));
+        PlainSummary = RequireText(plainSummary, nameof(plainSummary));
         State = ActivityState.Queued;
         UpdatedAt = DateTimeOffset.UtcNow;
     }
