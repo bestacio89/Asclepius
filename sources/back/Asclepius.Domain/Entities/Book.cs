@@ -8,7 +8,6 @@ namespace Asclepius.Domain.Entities;
 
 public sealed class Book : Entity<int>, ITenantEntity
 {
-    public int Id { get; set; }
     public Guid TenantId { get; set; }
     public ISBN Isbn { get; private set; }
     public Title Title { get; private set; }
