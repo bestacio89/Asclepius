@@ -71,26 +71,28 @@ namespace Asclepius.Testing.ArchitectureTests
     [Fact]
     public void DtosNameConvetionIsCorrect()
     {
-     
-      var contractObjects = ContractsLayer
+      var dtoNamespaceTypes = ContractsLayer
           .GetObjects(BaseArchitecture)
-          .Where(t =>
-             
-              !t.Name.EndsWith("Dto", StringComparison.OrdinalIgnoreCase)
-              )
+          .Where(type => string.Equals(
+              type.Namespace.FullName,
+              "Asclepius.Contracts.DTOS",
+              StringComparison.OrdinalIgnoreCase))
           .ToList();
 
-      if (!contractObjects.Any())
+      if (dtoNamespaceTypes.Count == 0)
       {
-        Console.WriteLine("🟡 No Dtos found — skipping persistence contract enforcement (virgin template).");
+        Console.WriteLine(
+            "🟡 No types found in the DTO namespace — skipping DTO naming enforcement.");
         return;
       }
-      ArchRuleDefinition.
-           Classes().That()
-          .ResideInNamespace("Asclepius.Contracts.DTOS")
+
+      ArchRuleDefinition
+          .Classes()
+          .That()
+          .Are(dtoNamespaceTypes)
           .Should()
           .HaveNameEndingWith("Dto")
-          .Because("Dtos should be properly named as such")
+          .Because("Types in the DTO namespace must use the Dto suffix")
           .Check(BaseArchitecture);
     }
 
