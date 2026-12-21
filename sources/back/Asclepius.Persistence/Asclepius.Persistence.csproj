@@ -15,14 +15,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Folder Include="Configurations\\" />
-    <Folder Include="Depots\\" />
-    <Folder Include="Migrations\\" />
-    <Folder Include="Semoirs\\" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <ProjectReference Include="..\\Asclepius.Domain\\Asclepius.Domain.csproj" />
+    <ProjectReference Include="../Asclepius.Domain/Asclepius.Domain.csproj" />
   </ItemGroup>
 
 </Project>
