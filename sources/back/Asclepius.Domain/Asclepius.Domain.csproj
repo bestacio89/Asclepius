@@ -2,13 +2,13 @@
 
   <Import Project="../../../common.targets" />
 
+  <PropertyGroup>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+
   <ItemGroup>
     <PackageReference Include="Franz.Common.Business" />
     <PackageReference Include="Franz.Common.MultiTenancy" />
-  </ItemGroup>
-
-  <ItemGroup>
-    <Folder Include="Registration\" />
   </ItemGroup>
 
 </Project>
