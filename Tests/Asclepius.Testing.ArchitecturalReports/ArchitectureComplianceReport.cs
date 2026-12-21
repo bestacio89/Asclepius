@@ -25,6 +25,7 @@ public sealed class ArchitectureComplianceReport
         var domain = new DomainArchitectureTests();
         var persistence = new PersistenceArchitectureTests();
         var sourceStructure = new SourceFileStructureTests();
+        var catalogueCapability = new CatalogueCapabilityArchitectureTests();
 
         // This is the authoritative CI inventory. Each delegate points to the same
         // test method that developers can run independently with Category=Architecture.
@@ -59,10 +60,14 @@ public sealed class ArchitectureComplianceReport
             ("Persistence — dependency boundaries", persistence.PersistenceLayerDependencies_AreCorrect),
             ("Persistence — repository implementations", persistence.RepositoryImplementationsExist),
 
-            ("Source — one top-level type per file", sourceStructure.SourceFiles_ShouldContainOneTopLevelTypeWithMatchingFilename)
+            ("Source — one top-level type per file", sourceStructure.SourceFiles_ShouldContainOneTopLevelTypeWithMatchingFilename),
+
+            ("Catalogue/Capability — Contracts dependency boundary", catalogueCapability.Contracts_Assembly_Should_Not_Reference_Application_Or_Domain),
+            ("Catalogue/Capability — shared contract ownership", catalogueCapability.Shared_Catalogue_Response_Types_Should_Be_Owned_By_Contracts_Assembly),
+            ("Catalogue/Capability — Application metadata ownership", catalogueCapability.Catalogue_And_Capability_Metadata_Should_Be_Owned_By_Application_Assembly)
         };
 
-        const int expectedAuditCount = 25;
+        const int expectedAuditCount = 28;
         Assert.Equal(expectedAuditCount, audits.Length);
 
         // Verify that the report runner treats a thrown architectural failure as a failure.

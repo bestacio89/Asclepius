@@ -106,6 +106,39 @@ public sealed class BuiltInRoleCapabilityPoliciesTests
     }
 
     [Fact]
+    public void Architect_And_Project_Manager_Should_Receive_Delivery_And_Completion_Capabilities_Only()
+    {
+        var resolved = BuiltInRoleCapabilityPolicies.ResolveForRoles(
+        [
+            BuiltInRoles.SoftwareArchitectId,
+            BuiltInRoles.ProjectManagerId
+        ]);
+
+        resolved.Select(capability => capability.Id)
+            .Should()
+            .Equal(
+                BuiltInCapabilities.ActivityDeliveryFieldsUpdateId,
+                BuiltInCapabilities.ActivityCompletionSummaryUpdateId);
+    }
+
+    [Fact]
+    public void Mixed_Known_And_Unknown_Roles_Should_Resolve_Only_Known_Grants()
+    {
+        var resolved = BuiltInRoleCapabilityPolicies.ResolveForRoles(
+        [
+            "unknown-role",
+            BuiltInRoles.SoftwareArchitectId,
+            "another-unknown-role"
+        ]);
+
+        resolved.Select(capability => capability.Id)
+            .Should()
+            .Equal(
+                BuiltInCapabilities.ActivityDeliveryFieldsUpdateId,
+                BuiltInCapabilities.ActivityCompletionSummaryUpdateId);
+    }
+
+    [Fact]
     public void GetForRole_Should_Return_Empty_For_Unknown_Role()
     {
         BuiltInRoleCapabilityPolicies.GetForRole("unknown-role").Should().BeEmpty();

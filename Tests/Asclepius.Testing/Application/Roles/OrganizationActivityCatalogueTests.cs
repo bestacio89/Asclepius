@@ -60,6 +60,57 @@ public sealed class OrganizationActivityCatalogueTests
     }
 
     [Fact]
+    public void Catalogue_Should_Reject_Null_Template_Collection()
+    {
+        var act = () => new OrganizationActivityCatalogue(Guid.CreateVersion7(), null!);
+
+        act.Should().Throw<ArgumentNullException>();
+    }
+
+    [Fact]
+    public void Catalogue_Should_Reject_Null_Template_Entries()
+    {
+        var organizationId = Guid.CreateVersion7();
+        var act = () => new OrganizationActivityCatalogue(
+            organizationId,
+            [null!]);
+
+        act.Should().Throw<ArgumentNullException>();
+    }
+
+    [Fact]
+    public void Catalogue_Should_Defensively_Copy_The_Template_Collection()
+    {
+        var organizationId = Guid.CreateVersion7();
+        var original = CreateTemplate(organizationId);
+        var source = new List<OrganizationActivityTemplateDefinition> { original };
+
+        var catalogue = new OrganizationActivityCatalogue(organizationId, source);
+        source.Clear();
+        source.Add(CreateTemplate(organizationId) with { Id = "organization:replacement" });
+
+        catalogue.Templates.Should().ContainSingle().Which.Should().BeSameAs(original);
+    }
+
+    [Fact]
+    public void Different_Organizations_May_Use_The_Same_Extension_Identifier()
+    {
+        var firstOrganizationId = Guid.CreateVersion7();
+        var secondOrganizationId = Guid.CreateVersion7();
+        const string sharedIdentifier = "organization:custom:maintenance";
+
+        var first = new OrganizationActivityCatalogue(
+            firstOrganizationId,
+            [CreateTemplate(firstOrganizationId) with { Id = sharedIdentifier }]);
+        var second = new OrganizationActivityCatalogue(
+            secondOrganizationId,
+            [CreateTemplate(secondOrganizationId) with { Id = sharedIdentifier }]);
+
+        first.Templates.Should().ContainSingle().Which.Id.Should().Be(sharedIdentifier);
+        second.Templates.Should().ContainSingle().Which.Id.Should().Be(sharedIdentifier);
+    }
+
+    [Fact]
     public void Catalogue_Should_Reject_Templates_From_Another_Organization()
     {
         var organizationId = Guid.CreateVersion7();
