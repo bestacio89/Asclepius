@@ -62,7 +62,7 @@ public sealed class ApplicationDbContext : DbContextBase
             entity.HasOne<WorkStream>()
                 .WithMany()
                 .HasPrincipalKey(parent => new { parent.Id, parent.TenantId })
-                .HasForeignKey(item => new { item.WorkStreamId, item.TenantId })
+                .HasForeignKey(item => new { Id = item.WorkStreamId, item.TenantId })
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -80,13 +80,13 @@ public sealed class ApplicationDbContext : DbContextBase
             entity.HasOne<WorkStream>()
                 .WithMany()
                 .HasPrincipalKey(parent => new { parent.Id, parent.TenantId })
-                .HasForeignKey(item => new { item.WorkStreamId, item.TenantId })
+                .HasForeignKey(item => new { Id = item.WorkStreamId, item.TenantId })
                 .OnDelete(DeleteBehavior.Restrict);
 
             entity.HasOne<Activity>()
                 .WithMany()
-                .HasPrincipalKey(parent => new { parent.Id, parent.TenantId })
-                .HasForeignKey(item => new { item.ActivityId, item.TenantId })
+                .HasPrincipalKey(nameof(Activity.Id), nameof(Activity.TenantId))
+                .HasForeignKey(nameof(Decision.ActivityId), nameof(Decision.TenantId))
                 .OnDelete(DeleteBehavior.Restrict);
         });
 
@@ -103,7 +103,7 @@ public sealed class ApplicationDbContext : DbContextBase
             entity.HasOne<Activity>()
                 .WithMany()
                 .HasPrincipalKey(parent => new { parent.Id, parent.TenantId })
-                .HasForeignKey(item => new { item.ActivityId, item.TenantId })
+                .HasForeignKey(item => new { Id = item.ActivityId, item.TenantId })
                 .OnDelete(DeleteBehavior.Restrict);
         });
     }
