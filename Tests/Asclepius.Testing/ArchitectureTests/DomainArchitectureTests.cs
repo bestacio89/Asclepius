@@ -6,6 +6,7 @@ using Franz.Common.MultiTenancy;
 namespace Asclepius.Testing.ArchitectureTests;
 
 /// <summary>Enforces Asclepius's canonical four-entity domain boundary.</summary>
+[Trait("Category", "Architecture")]
 public sealed class DomainArchitectureTests
 {
     [Fact]

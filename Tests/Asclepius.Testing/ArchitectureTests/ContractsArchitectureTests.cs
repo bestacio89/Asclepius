@@ -15,6 +15,7 @@ using Xunit;
 
 namespace Asclepius.Testing.ArchitectureTests
 {
+  [Trait("Category", "Architecture")]
   public class ContractsArchitectureTests : BaseArchitectureTest
   {
 

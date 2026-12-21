@@ -14,6 +14,7 @@ namespace Asclepius.Testing.ArchitectureTests
   /// 🧩 Franz Architecture Governance — Application Layer
   /// Enforces CQRS and dependency boundaries for the Application assembly.
   /// </summary>
+  [Trait("Category", "Architecture")]
   public class ApplicationArchitectureTests : BaseArchitectureTest
   {
     [Fact]

@@ -4,6 +4,8 @@ using Microsoft.CodeAnalysis.CSharp.Syntax;
 
 namespace Asclepius.Testing.ArchitectureTests;
 
+[Trait("Category", "Architecture")]
+
 public sealed class SourceFileStructureTests
 {
     [Fact]

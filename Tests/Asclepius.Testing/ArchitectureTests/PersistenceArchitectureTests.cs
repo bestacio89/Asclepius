@@ -5,6 +5,8 @@ using System.Text.RegularExpressions;
 
 namespace Asclepius.Testing.ArchitectureTests;
 
+[Trait("Category", "Architecture")]
+
 public sealed class PersistenceArchitectureTests : BaseArchitectureTest
 {
     private static Assembly[] LoadAssembliesWithPattern(string assemblyPattern)
