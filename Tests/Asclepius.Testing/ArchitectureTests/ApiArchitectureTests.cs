@@ -2,13 +2,13 @@ using ArchUnitNET;
 using ArchUnitNET.Domain.Extensions;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz.Mediator.Messages;
-using Franz;
+using Franz.Common.Mediator.Messages;
+
 using Microsoft.AspNetCore.Mvc;
 using Xunit;
 using ControllerBase =  Microsoft.AspNetCore.Mvc.ControllerBase;
 
-namespace Franz.Testing.ArchitectureTests;
+namespace Asclepius.Testing.ArchitectureTests;
 public class ApiArchitectureTests : BaseArchitectureTest
 {
   [Fact]
@@ -89,8 +89,7 @@ public class ApiArchitectureTests : BaseArchitectureTest
       .ResideInAssembly(
           "Asclepius.Contracts")
       .OrShould()
-      .ResideInAssembly(
-          "Franz")
+      .ResideInNamespaceMatching(@"Franz\.Common(\..*)?")
       .Because("API components (except composition root) should depend only on Contracts and Common abstractions.")
       .WithoutRequiringPositiveResults()
       .Check(BaseArchitecture);

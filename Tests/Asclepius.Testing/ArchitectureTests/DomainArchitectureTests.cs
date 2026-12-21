@@ -1,13 +1,13 @@
 using ArchUnitNET.Domain.Extensions;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.xUnit;
-using Franz.Business.Domain;
-using Franz.Business.Events;
-using Franz.Mediator;
-using Franz.Mediator.Results;
-using Franz.Mediator.Errors;
+using Franz.Common.Business.Domain;
+using Franz.Common.Business.Events;
+using Franz.Common.Mediator;
+using Franz.Common.Mediator.Results;
+using Franz.Common.Mediator.Errors;
 using Franz.MultiTenancy;
-namespace Franz.Testing.ArchitectureTests;
+namespace Asclepius.Testing.ArchitectureTests;
 
 /// <summary>
 /// Validates the structural integrity of the Domain layer in Franz-based projects.
@@ -215,8 +215,8 @@ public class DomainArchitectureTests : BaseArchitectureTest
 
         // Franz base abstractions
         .OrShould().ResideInAssembly(typeof(Entity<>).Assembly.GetName().Name)          // Franz.Business
-        .OrShould().ResideInAssembly(typeof(ValueObject).Assembly.GetName().Name)       // Franz.Business.Domain
-        .OrShould().ResideInAssembly(typeof(Result).Assembly.GetName().Name)            // Franz.Mediator
+        .OrShould().ResideInAssembly(typeof(ValueObject).Assembly.GetName().Name)       // Franz.Common.Business.Domain
+        .OrShould().ResideInAssembly(typeof(Result).Assembly.GetName().Name)            // Franz.Common.Mediator
         .OrShould().ResideInAssembly(typeof(Error).Assembly.GetName().Name)             // Franz.Errors
 
         // System namespaces

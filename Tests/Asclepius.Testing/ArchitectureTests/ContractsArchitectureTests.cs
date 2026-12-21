@@ -4,16 +4,16 @@ using ArchUnitNET.Fluent;
 
 using ArchUnitNET.xUnit;
 
-using Franz.Business.Domain;
+using Franz.Common.Business.Domain;
 
-using Franz.DependencyInjection;
-using Franz.Mediator.Messages;
-using Franz.Business.Repositories;
+using Franz.Common.DependencyInjection;
+using Franz.Common.Mediator.Messages;
+using Franz.Common.Business.Repositories;
 using System.Reflection;
 using Interface = System.Reflection.TypeInfo;
 using Xunit;
 
-namespace Franz.Testing.ArchitectureTests
+namespace Asclepius.Testing.ArchitectureTests
 {
   public class ContractsArchitectureTests : BaseArchitectureTest
   {
@@ -182,7 +182,7 @@ namespace Franz.Testing.ArchitectureTests
       ArchRuleDefinition.Classes()
           .That()
           .AreNot(typeof(IEntityRepository<,>)) // Exclude IReadRepository
-          .And().AreNot(typeof(IAggregateRepository<,>)) // Exclude IAggregateRepository
+          .And().AreNot(typeof(IAggregateRootRepository<,,>)) // Exclude IAggregateRepository
           .And().HaveNameEndingWith("Repository") // Naming convention for custom repositories
           .Should()
           .ImplementAnyInterfacesThat()

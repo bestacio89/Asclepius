@@ -3,7 +3,7 @@ using ArchUnitNET.xUnit;
 using System.Reflection;
 using System.Text.RegularExpressions;
 
-namespace Franz.Testing.ArchitectureTests;
+namespace Asclepius.Testing.ArchitectureTests;
 
 public sealed class PersistenceArchitectureTests : BaseArchitectureTest
 {

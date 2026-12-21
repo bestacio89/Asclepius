@@ -2,16 +2,16 @@ using ArchUnitNET.Domain;
 using ArchUnitNET.Fluent;
 using ArchUnitNET.Fluent.Conditions;
 using ArchUnitNET.Fluent.Syntax.Elements.Types;
-using FranzTesting.Business.Domain;
+using Franz.Common.Business.Domain;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 
-namespace FranzTesting.TestingConditions
+namespace Asclepius.Testing.TestingConditions
 {
   public class CallIAggregateRepositoryMethodCondition : ICondition<IMember>
   {
-    public string Description => "Should call method of IAggregateRepository<,>";
+    public string Description => "Should call method of IAggregateRootRepository<,,>";
 
     public IEnumerable<ConditionResult> Check(IEnumerable<IMember> members, Architecture architecture)
     {
@@ -19,7 +19,7 @@ namespace FranzTesting.TestingConditions
       foreach (var member in members.OfType<MethodMember>()) // Ensure it only checks methods
       {
         // Check if the method calls any IAggregateRepository<> method
-        bool callsAggregateRepositoryMethod = member.DeclaringType.GetType() == typeof(IAggregateRepository<,>);
+        bool callsAggregateRepositoryMethod = member.DeclaringType.GetType() == typeof(IAggregateRootRepository<,,>);
 
         if (!callsAggregateRepositoryMethod)
         {
