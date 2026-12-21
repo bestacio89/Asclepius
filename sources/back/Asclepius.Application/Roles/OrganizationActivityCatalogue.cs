@@ -68,6 +68,7 @@ public sealed class OrganizationActivityCatalogue
                     nameof(templates));
         }
 
+        OrganizationId = organizationId;
         _templates = Array.AsReadOnly(materializedTemplates);
     }
 
