@@ -10,6 +10,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <PackageReference Include="FluentAssertions" />
     <PackageReference Include="Franz.Common.Errors" />
     <PackageReference Include="Franz.Common.Hosting" />
     <PackageReference Include="Microsoft.CodeAnalysis.CSharp" />
@@ -18,6 +19,7 @@
     <PackageReference Include="NetArchTest.Rules" />
     <PackageReference Include="TngTech.ArchUnitNET.xUnit" />
     <PackageReference Include="Franz.Common.Business" />
+    <PackageReference Include="Franz.Common.MultiTenancy" />
     <PackageReference Include="xunit" />
     <PackageReference Include="xunit.runner.visualstudio">
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
